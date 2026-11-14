@@ -60,21 +60,75 @@
   .aptRow { padding:7px 8px; border-bottom:1px solid var(--line); cursor:pointer; }
   .aptRow:hover { background:#eaf2ff; }
   .aptRow b { color:var(--text); }
+
+  /* ===== v1.4 디자인 ===== */
+  :root { --bg:#f2f5f9; --pri:#1d4e89; --navy:#13294b; --line:#dfe5ee; --sub:#5b6b7f; }
+  body { background:var(--bg); }
+  header.top { background:linear-gradient(120deg,#13294b 0%,#1d4e89 100%); color:#fff; padding:18px 28px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header.top .ttl h1 { margin:0; font-size:24px; letter-spacing:-.3px; }
+  header.top .ttl p { margin:4px 0 0; font-size:14px; opacity:.85; }
+  header.top #fsCtl { margin-left:auto; display:flex; gap:4px; align-items:center; font-size:13px; color:#cfe0f5; }
+  header.top #fsCtl button { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); padding:5px 10px; font-size:13px; }
+  header.top #fsCtl button.pri { background:#fff; color:var(--navy); border-color:#fff; }
+  nav.stepper { background:#fff; border-bottom:1px solid var(--line); box-shadow:0 2px 6px rgba(19,41,75,.05); position:sticky; top:0; z-index:20; }
+  nav.stepper .wrap { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); padding:12px 24px; }
+  nav.stepper .st { display:flex; align-items:center; gap:10px; cursor:pointer; position:relative; padding:6px 8px; border-radius:10px; }
+  nav.stepper .st:hover { background:#f3f7fc; }
+  nav.stepper .st:not(:last-child)::after { content:''; position:absolute; left:58px; right:-8px; top:50%; height:2px; background:var(--line); z-index:-1; }
+  nav.stepper .no { flex:none; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; background:#e9eef5; color:#7a8899; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); }
+  nav.stepper .lb { background:#fff; padding-right:8px; }
+  nav.stepper .st:hover .lb { background:#f3f7fc; }
+  nav.stepper .lb b { display:block; font-size:16px; color:#33445a; }
+  nav.stepper .lb small { display:block; font-size:12.5px; color:#8a97a8; }
+  nav.stepper .st.on .no { background:var(--pri); color:#fff; box-shadow:0 0 0 3px #cfe0f5; }
+  nav.stepper .st.on .lb b { color:var(--pri); }
+  nav.stepper .st.done .no { background:#1e8e3e; color:#fff; }
+  main { max-width:1280px; padding:22px 24px 80px; }
+  .card { border-radius:14px; padding:22px 26px; margin-bottom:18px; box-shadow:0 1px 3px rgba(19,41,75,.06); border:1px solid var(--line); }
+  .card h2 { font-size:20px; color:var(--navy); display:flex; align-items:center; gap:10px; }
+  .card h2 .sn { flex:none; display:inline-flex; width:30px; height:30px; border-radius:8px; background:#e8f0fb; color:var(--pri); font-size:15px; align-items:center; justify-content:center; }
+  .card-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+  .card-head h2 { margin:0; }
+  .card-head .right { margin-left:auto; }
+  .step-hero { background:linear-gradient(120deg,#ffffff 0%,#eef4fb 100%); border:1px solid var(--line); border-radius:14px; padding:18px 26px; margin-bottom:18px; display:flex; align-items:center; gap:18px; }
+  .step-hero .big { font-size:30px; font-weight:800; color:var(--pri); }
+  .step-hero h2 { margin:0; font-size:22px; color:var(--navy); }
+  .step-hero p { margin:4px 0 0; color:var(--sub); font-size:15px; }
+  button { border-radius:8px; }
+  button.pri { background:var(--pri); border-color:var(--pri); }
+  button.big { padding:11px 22px; font-size:16.5px; font-weight:700; }
+  .stepnav { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:8px; padding:18px 26px; background:#fff; border:1px solid var(--line); border-radius:14px; }
+  .stepnav .hint { color:var(--sub); font-size:14.5px; text-align:center; }
+  .seg { display:inline-flex; border:1px solid #c5ced8; border-radius:9px; overflow:hidden; vertical-align:middle; }
+  .seg button { border:0; border-right:1px solid #c5ced8; border-radius:0; padding:7px 14px; }
+  .seg button:last-child { border-right:0; }
+  .seg button.on { background:var(--pri); color:#fff; }
+  .coach { background:#f7fafd; border:1px solid #dbe6f3; border-radius:10px; padding:10px 14px; margin:8px 0; font-size:14.5px; color:#33445a; }
+  .coach b { color:var(--navy); }
+  .oneline { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:6px 0; }
+  input.money { text-align:right; }
+  textarea { border:1px solid #c5ced8; border-radius:8px; padding:8px 10px; }
+  .chip { display:inline-block; margin:3px 4px 3px 0; font-size:14px; padding:6px 12px; }
 </style>
 </head>
 <body>
-<header>
-  <h1>장기수선계획 조정 도우미 래온 <span style="font-size:14px;font-weight:400;opacity:.8">v1.3.1 · 정기조정·수시조정</span></h1>
-  <p>모든 파일은 이 브라우저 안에서만 처리되며 서버로 전송되지 않습니다. 계산 결과는 참고용이며 최종 확인 책임은 관리주체에 있습니다.</p>
+<header class="top">
+  <div class="ttl"><h1>장기수선계획 조정 도우미 래온 <span style="font-size:13px;font-weight:400;opacity:.75">v1.4</span></h1>
+  <p>정기조정·수시조정 조정안을 4단계로 만듭니다 · 모든 파일은 이 브라우저 안에서만 처리됩니다 · 계산 결과는 참고용이며 최종 확인 책임은 관리주체에 있습니다</p></div>
+  <div id="fsCtl">글자 <button data-z="0.9">작게</button><button data-z="1">보통</button><button data-z="1.15">크게</button><button data-z="1.3">아주 크게</button></div>
 </header>
-<nav class="steps"><div id="fsCtl" style="margin-left:auto;order:9;display:flex;gap:4px;align-items:center;font-size:14px;color:var(--sub)">글자 <button data-z="0.9">작게</button><button data-z="1">보통</button><button data-z="1.15">크게</button><button data-z="1.3">아주 크게</button></div>
-  <span class="on" data-step="1">① 불러오기·판독</span><span data-step="2">② 조정</span><span data-step="3">③ 법령 검증</span><span data-step="4">④ 엑셀 출력</span>
-</nav>
+<nav class="stepper"><div class="wrap">
+  <div class="st on" data-step="1"><span class="no">1</span><span class="lb"><b>불러오기·판독</b><small>계획서 파일 올리기</small></span></div>
+  <div class="st" data-step="2"><span class="no">2</span><span class="lb"><b>조정</b><small>항목·금액·이력 고치기</small></span></div>
+  <div class="st" data-step="3"><span class="no">3</span><span class="lb"><b>법령 검증</b><small>별표1·절차·장충금</small></span></div>
+  <div class="st" data-step="4"><span class="no">4</span><span class="lb"><b>엑셀 출력</b><small>최종 계획서 내려받기</small></span></div>
+</div></nav>
 <main>
 <div id="step1">
+<div class="step-hero"><div class="big">01</div><div><h2>불러오기·판독</h2><p>연결 설정을 확인하고, 내 PC의 장기수선계획서 파일(PDF·엑셀)을 올립니다. 판독 결과는 자동으로 검산됩니다.</p></div></div>
 
 <section class="card">
-  <h2>0. 연결 설정 <span class="muted" style="font-size:14px">(소장님 본인 정보 · 이 브라우저에만 저장)</span></h2>
+  <h2><span class="sn">0</span>연결 설정 <span class="muted" style="font-size:14px">(소장님 본인 정보 · 이 브라우저에만 저장)</span></h2>
   <p class="notice">법령 실시간 검증과 K-apt 자동 조회에 필요합니다. 입력값은 이 컴퓨터의 브라우저에만 저장되고 다른 곳으로 보내지 않습니다. 비워 두어도 ① 불러오기는 사용할 수 있습니다.</p>
   <div class="kv" style="grid-template-columns:230px 1fr">
     <div>국가법령정보 OC (open.law.go.kr 아이디)</div><div><input type="text" id="cfgOC" style="width:200px" placeholder="예: myid"> <a href="https://open.law.go.kr" target="_blank">무료 가입·신청</a></div>
@@ -90,7 +144,7 @@
 </section>
 
 <section class="card">
-  <h2>1. 기존 장기수선계획서 불러오기</h2>
+  <h2><span class="sn">1</span>기존 장기수선계획서 불러오기</h2>
   <p class="notice"><span class="badge b-info">엑셀 · PDF만 가능</span> &nbsp;내 PC에 저장된 <b>장기수선계획서 PDF</b> 또는 <b>엑셀 표준 양식</b> 파일을 올립니다. PDF는 글자를 읽을 수 있는 파일이어야 하며, 자동으로 읽지 못하는 양식은 엑셀 표준 양식에 옮겨 적어 올려 주세요.</p>
   <div id="drop">
     <b>여기에 파일을 끌어다 놓거나 눌러서 선택하세요</b><br>
@@ -114,7 +168,7 @@
 </section>
 
 <section class="card hidden" id="secBasic">
-  <h2>2. 단지 기본정보 <span class="muted" style="font-size:14px">(총론 PDF에서 읽음 · 직접 고칠 수 있음)</span></h2>
+  <h2><span class="sn">2</span>단지 기본정보 <span class="muted" style="font-size:14px">(총론 PDF에서 읽음 · 직접 고칠 수 있음)</span></h2>
   <div class="row">
     <div class="kv" id="basicKv"></div>
     <div>
@@ -123,7 +177,7 @@
         <div>계획기간(년)</div><div><input type="number" id="inPeriod"></div>
         <div>계획 종료연도</div><div id="outEndYear">-</div>
         <div>조정 기준연도</div><div><input type="number" id="inBaseYear"></div>
-        <div>총 공급면적(㎡)</div><div><input type="number" id="inArea" step="0.01"></div>
+        <div>총 공급면적(㎡)</div><div><input type="text" id="inArea" class="money" inputmode="decimal"></div>
       </div>
     </div>
   </div>
@@ -135,13 +189,13 @@
 </section>
 
 <section class="card hidden" id="secCheck">
-  <h2>3. 판독 결과 자동 검증</h2>
+  <h2><span class="sn">3</span>판독 결과 자동 검증</h2>
   <div id="checkSummary"></div>
   <ul class="checks" id="checkList"></ul>
 </section>
 
 <section class="card hidden" id="secItems">
-  <h2>4. 수선항목 <span id="itemCount" class="muted" style="font-size:13px"></span></h2>
+  <h2><span class="sn">4</span>수선항목 <span id="itemCount" class="muted" style="font-size:13px"></span></h2>
   <div class="scroll"><table id="itemTable"></table></div>
   <div class="btns">
     <button class="pri" id="btnExportParsed">판독 결과 엑셀로 받기</button>
@@ -152,23 +206,31 @@
   <p class="notice">다음 단계(② 조정)에서 단가·수량·주기·최종수선년도를 고치고, K-apt 유지관리이력으로 최종수선년도를 갱신합니다.</p>
 </section>
 
+<div class="stepnav"><span></span><span class="hint">판독 결과가 "일치"인지 확인하셨으면 다음으로 넘어가세요.</span><button class="pri big" data-go="2">다음 단계: ② 조정 →</button></div>
 </div><!-- /step1 -->
 
 <div id="step2" class="hidden">
+<div class="step-hero"><div class="big">02</div><div><h2>조정</h2><p>조정 구분을 정하고, K-apt 이력 반영·항목 수정·새 항목 추가·견적 반영으로 조정안을 만듭니다.</p></div></div>
 <section class="card">
-  <h2>② 조정 — 요약</h2>
+  <h2><span class="sn">1</span>조정 기준과 요약</h2>
   <div id="adjNoData" class="muted">먼저 ① 불러오기에서 계획서를 올려 주세요.</div>
   <div class="kv" style="grid-template-columns:260px 1fr;margin:6px 0 12px">
     <div>조정 구분 · 조정 기준연월</div><div><select id="adjType"><option>정기조정</option><option>수시조정</option></select> <input id="adjYM" type="text" placeholder="예: 2027-10" style="width:110px"></div>
-    <div>건설공사비지수 <span class="muted">(한국건설기술연구원, 2020=100)</span></div><div>기존 단가 기준 <input type="text" id="ciFromYM" placeholder="2026-10" style="width:80px"> 지수 <input type="number" id="ciFrom" step="0.01" style="width:80px"> → 조정 시점 <input type="text" id="ciToYM" placeholder="2027-09" style="width:80px"> 지수 <input type="number" id="ciTo" step="0.01" style="width:80px"> <a href="https://cost.kict.re.kr" target="_blank">공사비지수 확인</a></div>
-    <div>단가 보정률(%) <span class="muted">· 견적 없는 항목에 적용</span></div><div><input type="number" id="inflRate" step="0.01" value="0"> <span class="muted" id="inflNote">두 지수를 넣으면 (조정 시점 ÷ 기준) − 1 로 자동 계산합니다. 최근 1개월 지수는 잠정치입니다.</span></div>
+    <div>단가 일괄 조정 <span class="muted">· 견적 없는 항목</span></div><div>
+      <span class="seg" id="inflSeg"><button data-infl="0">그대로</button><button data-infl="3">+3%</button><button data-infl="5">+5%</button><button data-infl="10">+10%</button></span>
+      &nbsp;직접 <input type="number" id="inflRate" step="0.1" value="0" style="width:80px"> %
+      <div class="coach">💡 <b>견적이 있는 공사</b>는 아래 표의 "견적금액" 칸에 금액만 넣으면 그 금액이 그대로 쓰입니다. <b>견적이 없는 공사</b>만 기존 단가를 몇 % 올릴지 고르세요. 잘 모르시면 <b>"그대로"</b>를 두시면 됩니다. <span class="muted" id="inflNote"></span></div>
+      <details><summary>근거 있게 계산하기 (건설공사비지수, 선택)</summary>
+        <div style="margin-top:6px">기존 단가 기준 <input type="text" id="ciFromYM" placeholder="2026-10" style="width:90px"> 지수 <input type="number" id="ciFrom" step="0.01" style="width:90px"> → 조정 시점 <input type="text" id="ciToYM" placeholder="2027-09" style="width:90px"> 지수 <input type="number" id="ciTo" step="0.01" style="width:90px"> <a href="https://cost.kict.re.kr" target="_blank">지수 확인(한국건설기술연구원)</a>
+        <div class="muted" style="font-size:14px">두 지수를 넣으면 (조정 시점 ÷ 기준) − 1 로 단가 조정률이 자동 계산됩니다.</div></div>
+      </details></div>
   </div>
   <div id="adjSummary" class="sumgrid"></div>
   <div class="btns"><button id="btnSaveJson2">작업 저장(.json)</button><button id="btnLoadJson2">작업 불러오기</button><span class="muted" style="align-self:center">중간에 저장해 두면 다음에 이어서 할 수 있습니다.</span></div>
 </section>
 
 <section class="card">
-  <h2>K-apt 유지관리이력으로 최종수선년도 갱신</h2>
+  <h2><span class="sn">2</span>K-apt 유지관리이력으로 최종수선년도 갱신</h2>
   <p class="notice">K-apt(공동주택관리정보시스템)에 등록된 유지관리이력을 불러와 계획서 항목과 짝지어 보여 줍니다. <b>체크한 항목만</b> 반영되며, 반영하면 최종수선년도와 수선예정년도(최종+주기)가 바뀝니다. 연결 설정(① 화면 0번)의 인증키·단지코드가 필요합니다.</p>
   <button class="pri" id="btnKhist">K-apt 유지관리이력 불러오기</button> <span id="khMsg" class="muted"></span>
   <div id="khCands" style="margin-top:10px"></div>
@@ -177,41 +239,40 @@
 </section>
 
 <section class="card">
-  <h2>수선항목 조정</h2>
-  <p class="notice">값을 고치면 바로 다시 계산합니다. <span style="background:#fff7c2;padding:0 4px">노란 칸</span> = 원래 계획서와 달라진 값. 금액 = Σ(수량×단가×(1+보정률))×수선율이며, <b>견적금액</b>을 넣으면 견적금액이 우선합니다. 최종수선년도나 주기를 고치면 수선예정년도는 최종+주기로 자동 계산됩니다.</p>
-  <div class="btns"><button id="btnAddToggle">+ 새 항목 추가</button></div>
-  <div id="addForm" class="hidden card" style="margin-top:8px;background:#fafcff">
+  <div class="card-head"><h2><span class="sn">3</span>수선항목 조정</h2><div class="right"><button class="pri big" id="btnAddToggle">＋ 새 수선항목 추가</button></div></div>
+  <p class="notice">값을 고치면 바로 다시 계산합니다. <span style="background:#fff7c2;padding:0 4px">노란 칸</span> = 원래 계획서와 달라진 값. 금액 = Σ(수량×단가×(1+단가 조정률))×수선율이며, <b>견적금액</b>을 넣으면 견적금액이 우선합니다. 금액은 천 단위 쉼표로 표시됩니다. 최종수선년도나 주기를 고치면 수선예정년도는 최종+주기로 자동 계산됩니다.</p>
+  <div id="addForm" class="hidden" style="margin:10px 0;padding:16px 18px;background:#f7fafd;border:2px solid #cfe0f5;border-radius:12px"><b style="color:var(--navy);font-size:17px">새 수선항목 입력</b> <span class="muted">· 흐린 글씨는 예시입니다</span>
     <div class="kv" style="grid-template-columns:120px 1fr">
       <div>분류</div><div><select id="nCat"></select></div>
       <div>구분 / 수선항목</div><div><input type="text" id="nGubun" placeholder="예: 기타"> <input type="text" id="nName" style="width:220px" placeholder="예: 경비원 휴게시설"></div>
       <div>수선방법 · 수선율(%)</div><div><input type="text" id="nMethod" value="전면교체"> <input type="number" id="nRate" value="100"></div>
-      <div>주기(년) · 최종수선년도</div><div><input type="number" id="nCycle"> <input type="number" id="nLast"></div>
-      <div>품명/규격 · 수량 · 단위 · 단가</div><div><input type="text" id="nSpec" style="width:160px"> <input type="number" id="nQty"> <input type="text" id="nUnit" style="width:50px" value="식"> <input type="number" id="nPrice"></div>
-      <div>견적금액(원)</div><div><input type="number" id="nEst" placeholder="있으면 입력"></div>
+      <div>주기(년) · 최종수선년도</div><div><input type="number" id="nCycle" placeholder="예: 20"> <input type="number" id="nLast" placeholder="예: 2026"></div>
+      <div>품명/규격 · 수량 · 단위 · 단가</div><div><input type="text" id="nSpec" style="width:200px" placeholder="예: 방수모르타르"> <input type="text" id="nQty" class="money" inputmode="decimal" placeholder="예: 1,380"> <input type="text" id="nUnit" style="width:60px" placeholder="㎡"> <input type="text" id="nPrice" class="money" inputmode="decimal" style="width:130px" placeholder="예: 59,100"></div>
+      <div>견적금액(원)</div><div><input type="text" id="nEst" class="money" inputmode="decimal" style="width:160px" placeholder="예: 18,942,000"></div>
       <div>조정 사유</div><div><input type="text" id="nReason" style="width:420px" placeholder="예: 2026.2 입대의 의결로 신설, 장충금 집행분 반영"></div>
     </div>
     <div class="btns"><button class="pri" id="btnAddItem">추가</button></div>
   </div>
   <div class="scroll" style="max-height:640px;margin-top:8px"><table id="adjTable"></table></div>
 </section>
+<div class="stepnav"><button class="big" data-go="1">← 이전: ① 불러오기</button><span class="hint">중간에 [작업 저장]을 해 두면 다음에 이어서 할 수 있습니다.</span><button class="pri big" data-go="3">다음 단계: ③ 법령 검증 →</button></div>
 </div><!-- /step2 -->
 
 <div id="step3" class="hidden">
+<div class="step-hero"><div class="big">03</div><div><h2>법령 검증</h2><p>별표1 기준·조정 절차·장기수선충당금 산정을 점검합니다. 차이는 경고로만 표시하고 판단은 소장님이 합니다.</p></div></div>
 <section class="card">
-  <h2>③ 법령 검증 <span class="muted" style="font-size:14px">· 결과는 경고 표시만 하며, 고칠지는 소장님이 판단합니다</span></h2>
+  <h2><span class="sn">✓</span>법령 기준 상태와 요약</h2>
   <div id="lawBanner"></div>
   <div id="v3Summary" class="sumgrid" style="margin-top:8px"></div>
 </section>
 <section class="card">
-  <h2>1. 절차 요건</h2>
-  <div class="kv" style="grid-template-columns:300px 1fr;margin-bottom:8px">
-    <div>입대의 구성원 중 사용자(세입자)인 동별대표자가 과반수인가?</div><div><label><input type="checkbox" id="v3Tenant"> 예</label></div>
-    <div>입주자(소유자) 수 <span class="muted">· 서면동의 기준</span></div><div><input type="number" id="v3Owners"> <span class="muted">비우면 세대수로 계산 (공유·미분양 세대 확인 필요)</span></div>
-  </div>
+  <h2><span class="sn">1</span>절차 요건</h2>
+  <label class="oneline"><input type="checkbox" id="v3Tenant" style="width:20px;height:20px"> <b>입대의 구성원 중 사용자(세입자)인 동별대표자가 과반수입니다</b> <span class="muted">— 해당할 때만 체크 (영 제14조제3항)</span></label>
+  <div class="oneline">입주자(소유자) 수 <input type="text" id="v3Owners" class="money" inputmode="numeric" style="width:120px" placeholder="비우면 세대수"> <span class="muted">수시조정 서면동의 인원 계산용 · 비우면 세대수로 계산합니다</span></div>
   <ul class="checks" id="v3Proc"></ul>
 </section>
 <section class="card">
-  <h2>2. 별표1(장기수선계획 수립기준) 대조</h2>
+  <h2><span class="sn">2</span>별표1(장기수선계획 수립기준) 대조</h2>
   <p class="notice" id="v3ByulNote"></p>
   <div class="scroll"><table id="v3Byul"></table></div>
   <h3>계획서에 없는 별표1 공종</h3>
@@ -219,34 +280,53 @@
   <div id="v3Missing"></div>
 </section>
 <section class="card">
-  <h2>3. 장기수선충당금 산정 (영 제31조, 관리규약)</h2>
+  <h2><span class="sn">3</span>장기수선충당금 산정 (영 제31조, 관리규약)</h2>
   <p class="notice">관리규약의 연차별 적립요율을 넣으면 수선비총액 기준 ㎡당·평형별 월 장충금을 계산합니다. 산식은 영 제31조제3항이며, 관리규약으로 달리 정할 수 없습니다(법제처 23-0540).</p>
   <div class="kv" style="grid-template-columns:300px 1fr">
-    <div>장충금 집행 누계액(원) <span class="muted">· 모르면 비워 두기</span></div><div><input type="number" id="v3Exec" style="width:160px"> <span class="muted">비우면 "기적립 누계 − 잔액"으로 계산</span></div>
-    <div>장기수선충당금 기적립 누계액(원)</div><div><input type="number" id="v3Acc" style="width:160px"></div>
-    <div>직전월 말 장기수선충당금 잔액(원)</div><div><input type="number" id="v3Bal" style="width:160px"> <button id="btnV3Bal">K-apt에서 잔액·요율 불러오기</button> <span id="v3BalMsg" class="muted"></span></div>
+    <div>장기수선충당금 기적립 누계액(원)</div><div><input type="text" id="v3Acc" class="money" inputmode="numeric" style="width:200px" placeholder="예: 4,172,787,600"></div>
+    <div>직전월 말 장기수선충당금 잔액(원)</div><div><input type="text" id="v3Bal" class="money" inputmode="numeric" style="width:200px" placeholder="예: 726,731,751"> <button id="btnV3Bal">K-apt에서 잔액·요율 불러오기</button> <span id="v3BalMsg" class="muted"></span></div>
+    <div>장충금 집행(사용) 누계액(원) <span class="muted">· 선택</span></div><div><input type="text" id="v3Exec" class="money" inputmode="numeric" style="width:200px" placeholder="비우면 자동 계산"> <span class="muted">비우면 "기적립 누계 − 잔액"으로 계산</span></div>
   </div>
-  <h3>관리규약 연차별 적립요율</h3>
-  <table id="v3Rates" style="max-width:620px"></table>
-  <div class="btns"><button id="btnRateAdd">+ 구간 추가</button></div>
+  <details class="coach" open><summary><b>기적립 누계액은 어디서 찾나요?</b></summary>
+    <ol style="margin:6px 0 0;padding-left:20px">
+      <li><b>장기수선계획서 총괄표</b> — "기적립 누계액"이 적혀 있으면 그 값을 그대로 넣습니다. (가장 쉬움)</li>
+      <li><b>「장기수선충당금 적립 및 사용현황」</b> — 매년 3월 공개하는 관리규약 별지 서식의 "적립 누계"</li>
+      <li><b>결산서(재무제표)</b> — 장기수선충당금 계정의 누적 적립액</li>
+      <li><b>모를 때</b> — <b>현재 잔액 + 지금까지 사용한 금액 합계</b> = 기적립 누계액 (사용 합계는 장충금 사용내역을 합산)</li>
+    </ol>
+    <div class="muted" style="margin-top:4px">잔액은 [K-apt에서 잔액·요율 불러오기]로 자동으로 채울 수 있습니다.</div>
+  </details>
+  <div class="card-head" style="margin-top:14px"><h3 style="margin:0">관리규약 연차별 적립요율</h3><div class="right"><button class="pri" id="btnRuleUp">📄 관리규약 파일에서 자동 채우기</button> <input type="file" id="ruleFile" accept=".pdf,.hwpx,.txt" class="hidden"></div></div>
+  <div class="coach">관리규약 파일(<b>PDF 또는 HWPX</b>)을 올리면 "장기수선충당금 적립요율" 조항(예: 경기도 준칙 제74조)을 찾아 구간을 자동으로 채웁니다. 한글(.hwp) 파일은 한글 프로그램에서 [다른 이름으로 저장 → PDF 또는 HWPX]로 저장해 올려 주세요. <span id="ruleMsg"></span></div>
+  <table id="v3Rates" style="max-width:680px"></table>
+  <div class="btns"><button id="btnRateAdd">+ 구간 직접 추가</button></div>
   <div id="v3Fund" style="margin-top:10px"></div>
 </section>
+<div class="stepnav"><button class="big" data-go="2">← 이전: ② 조정</button><span class="hint">경고 항목은 ② 조정에서 사유를 적어 두면 엑셀에 함께 들어갑니다.</span><button class="pri big" data-go="4">다음 단계: ④ 엑셀 출력 →</button></div>
 </div><!-- /step3 -->
 
 <div id="step4" class="hidden">
+<div class="step-hero"><div class="big">04</div><div><h2>엑셀 출력</h2><p>총론과 검토의견을 다듬고, 보고서 서식의 최종 장기수선계획서 엑셀을 내려받습니다.</p></div></div>
 <section class="card">
-  <h2>④ 최종 장기수선계획서 엑셀 출력 <span class="muted" style="font-size:14px">· 국토부 2025 장기수선계획 실무 가이드라인 양식 기준</span></h2>
+  <h2><span class="sn">1</span>최종 장기수선계획서 정보 <span class="muted" style="font-size:14px;font-weight:400">· 국토부 2025 장기수선계획 실무 가이드라인 양식 기준</span></h2>
   <div id="v4NoData" class="muted">먼저 ① 불러오기에서 계획서를 올려 주세요.</div>
   <div class="kv" style="grid-template-columns:200px 1fr">
     <div>계획서 제목</div><div><input type="text" id="v4Title" style="width:420px"></div>
     <div>단지명</div><div><input type="text" id="v4Name" style="width:240px"> <label><input type="checkbox" id="v4Mask"> 단지명 가리기(○○아파트)</label></div>
     <div>조정일 · 조정자(작성)</div><div><input type="text" id="v4Date" placeholder="2027-10-15" style="width:120px"> <input type="text" id="v4Author" placeholder="관리사무소장 ○○○" style="width:200px"></div>
-    <div>긴급공사·소액지출 기준</div><div><textarea id="v4Rule" rows="3" style="width:100%;font:inherit"></textarea></div>
+    <div>총론 <span class="muted">· 기존 계획서에서 읽음, 수정 가능</span></div><div>
+      <textarea id="v4Chongron" rows="12" style="width:100%;font:inherit;line-height:1.6" placeholder="총론 PDF를 올리면 기존 총론이 여기에 채워집니다. 직접 쓰셔도 됩니다."></textarea>
+      <div style="margin-top:6px"><span class="muted">보완 문구 추가 (국토부 2025 장기수선계획 실무 가이드라인 예시 기반) — 누르면 총론 끝에 덧붙습니다:</span><br>
+        <button class="chip" data-add="emer">＋ 긴급공사 기준</button><button class="chip" data-add="small">＋ 소액지출 기준</button><button class="chip" data-add="design">＋ 설계·감리비 포함</button><button class="chip" data-add="safety">＋ 재해예방 기술지도비 포함</button><button class="chip" data-add="maint">＋ 소모성 부품은 수선유지비</button><button class="chip" data-add="kapt">＋ 유지관리이력 반영 원칙</button>
+      </div>
+      <details style="margin-top:8px"><summary>우수 총론 예시 보기</summary><pre id="v4Sample" style="white-space:pre-wrap;background:#f7fafd;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:14.5px"></pre><button id="btnUseSample">이 예시로 총론 채우기</button></details>
+    </div>
     <div>검토의견</div><div><textarea id="v4Opinion" rows="5" style="width:100%;font:inherit"></textarea></div>
   </div>
   <h3>엑셀에 들어가는 시트</h3>
   <ol class="muted" style="margin-top:0">
-    <li>총론 — 총계획기간·총공급면적·장기수선공사비 총액·집행금액·적립필요금액·분류별 공사비·적립요율 및 산정금액·검토의견 (가이드라인 총론 예시)</li>
+    <li>표지·목차 — 계획서 제목·단지·조정 구분·작성자</li>
+    <li>총론 — 총계획기간·총공급면적·장기수선공사비 총액·집행금액·적립필요금액·분류별 공사비·적립요율 및 산정금액·총론(긴급공사·소액지출)·검토의견 (가이드라인 총론 예시)</li>
     <li>조정이력</li>
     <li>수립기준 — 별표1 표준 주기·수선율 ↔ 변경 주기·수선율·변경 사유 (가이드라인 수립기준 예시)</li>
     <li>항목별 수선계획 — 최종수선년도·공사 예정년도·수선계획금액 (가이드라인 항목별 상세현황)</li>
@@ -258,13 +338,15 @@
     <li>법령 검증 — 절차 요건·별표1 미반영 공종·기준 법령</li>
   </ol>
   <div class="btns"><button class="pri" id="btnFinal">최종 장기수선계획서 엑셀 내려받기</button><span id="v4Msg" class="muted" style="align-self:center"></span></div>
-  <p class="notice">엑셀은 소장님이 마지막으로 다듬으실 수 있도록 수식 없이 값으로 채웁니다. 계산 결과는 참고용이며 최종 확인 책임은 관리주체에 있습니다.</p>
+  <p class="notice">엑셀은 보고서 서식(표지·목차·머리글·쪽번호)과 인쇄 설정(A4, 여백, 한 쪽 너비 맞춤, 제목 행 반복)이 미리 되어 있어 바로 출력할 수 있습니다. 수식 없이 값으로 채워 마지막으로 다듬기 쉽습니다. 계산 결과는 참고용이며 최종 확인 책임은 관리주체에 있습니다.</p>
 </section>
+<div class="stepnav"><button class="big" data-go="3">← 이전: ③ 법령 검증</button><span class="hint">내려받은 엑셀은 인쇄 여백·용지가 맞춰져 있어 바로 출력할 수 있습니다.</span><span></span></div>
 </div><!-- /step4 -->
 
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script type="module">
 import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
 // 파일을 더블클릭해서 연 경우(file://)에는 워커 대신 같은 화면에서 PDF를 읽음
@@ -359,6 +441,19 @@ function parsePlanBasic(lines) {
     if (tot) { B.totalHH = num(tot[1]); B.totalArea = num(tot[2]); }
   }
   if (B.history.length) { const last = B.history[B.history.length - 1]; B.baseYear = +last.ym.slice(0, 4); B.planTitle = last.title + `(${last.type})`; }
+  // 총론 본문
+  let k0 = lines.findIndex(l => nospace(l.text) === '총론');
+  if (k0 < 0) k0 = lines.findIndex(l => /^계획기간\d+년/.test(nospace(l.text)));
+  if (k0 >= 0) {
+    const paras = [];
+    for (const l of lines.slice(k0 + 1)) {
+      const t = l.text.replace(/\s*([「」\[\]()])\s*/g, '$1').replace(/\s+([.,])/g, '$1').trim(); const n = nospace(t);
+      if (!t || /^단지명|^작성자|관리사무소장\(인\)|^계획기간\d+년/.test(n)) continue;
+      if (/^(I{1,3}V?|IV|V|VI{0,3})\.|^\d+\.|^[가-하]\.|^\d+\)/.test(t) || !paras.length) paras.push(t);
+      else { const prev = paras[paras.length - 1]; paras[paras.length - 1] = /[가-힣]$/.test(prev) && /^[가-힣]/.test(t) ? prev + t : prev + ' ' + t; }
+    }
+    B.chongron = paras.map(p => (/^(I{1,3}V?|IV|V)\./.test(p) ? '\n' : '') + (/^\d+\)/.test(p) ? '    ' : /^[가-하]\./.test(p) ? '  ' : '') + p).join('\n').trim();
+  }
 }
 
 /* ===================== 계획서 PDF: 항목별 수선계획(상세) ===================== */
@@ -536,7 +631,7 @@ function render() {
   validate();
   $('secBasic').classList.toggle('hidden', !(B.name || B.types.length || S.items.length));
   $('basicKv').innerHTML = [['단지명', B.name], ['위치', B.addr], ['계획서', B.planTitle], ['사용검사일', B.useDate], ['세대수', B.totalHH ? fmt(B.totalHH) + '세대' : ''], ['소액지출 한도', B.smallLimit ? fmt(B.smallLimit) + '원(VAT별도)' : '']].map(([k, v]) => `<div>${k}</div><div>${esc(v || '-')}</div>`).join('');
-  $('inUseYear').value = B.useYear ?? ''; $('inPeriod').value = B.period ?? ''; $('inBaseYear').value = B.baseYear ?? ''; $('inArea').value = B.totalArea ?? '';
+  $('inUseYear').value = B.useYear ?? ''; $('inPeriod').value = B.period ?? ''; $('inBaseYear').value = B.baseYear ?? ''; $('inArea').value = fmtN(B.totalArea);
   $('outEndYear').textContent = S.check.endYear ? S.check.endYear + '년' : '-';
   $('areaTable').innerHTML = B.types.length ? `<table><tr><th>타입</th><th class="num">세대당 공급면적(㎡)</th><th class="num">세대수</th><th class="num">합계(㎡)</th></tr>${B.types.map(t => `<tr><td>${esc(t.type)}</td><td class="num">${t.area}</td><td class="num">${fmt(t.hh)}</td><td class="num">${fmt(t.sum)}</td></tr>`).join('')}<tr><th>합계</th><th></th><th class="num">${fmt(B.types.reduce((s, t) => s + (t.hh || 0), 0))}</th><th class="num">${fmt(B.types.reduce((s, t) => s + (t.sum || 0), 0))}</th></tr></table>` : '<p class="muted">총론 PDF를 올리면 자동으로 채워집니다. (엑셀 양식의 "관리면적" 시트로도 입력 가능)</p>';
   if (window.LTRP_autoApt) window.LTRP_autoApt();
@@ -602,7 +697,7 @@ $('file').addEventListener('change', e => { const fs = Array.from(e.target.files
 drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
 drop.addEventListener('dragleave', () => drop.classList.remove('over'));
 drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); handleFiles(Array.from(e.dataTransfer.files)); });
-for (const [id, key] of [['inUseYear', 'useYear'], ['inPeriod', 'period'], ['inBaseYear', 'baseYear'], ['inArea', 'totalArea']]) $(id).addEventListener('change', e => { S.basic[key] = e.target.value === '' ? null : Number(e.target.value); render(); });
+for (const [id, key] of [['inUseYear', 'useYear'], ['inPeriod', 'period'], ['inBaseYear', 'baseYear'], ['inArea', 'totalArea']]) $(id).addEventListener('change', e => { S.basic[key] = e.target.value === '' ? null : num(e.target.value); render(); });
 const download = (wb, name) => XLSX.writeFile(wb, name);
 $('btnTemplate').addEventListener('click', () => download(buildWorkbook(false), '장기수선계획_표준입력양식.xlsx'));
 $('btnExportParsed').addEventListener('click', () => download(buildWorkbook(true), `판독결과_${S.basic.name || '단지'}.xlsx`));
@@ -611,15 +706,31 @@ $('btnLoadJson').addEventListener('click', () => $('fileJson').click());
 $('fileJson').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; const d = JSON.parse(await f.text()); Object.assign(S.basic, d.basic); S.items = d.items || []; S.summary = d.summary || {}; if (d.adj) S.adj = d.adj; if (d.v3) S.v3 = d.v3; if (d.v4) S.v4 = d.v4; render(); if (!$('step2').classList.contains('hidden')) renderAdj(); });
 
 /* ===================== 화면 전환 ===================== */
-document.querySelectorAll('nav.steps span').forEach(sp => sp.addEventListener('click', () => {
-  const st = sp.dataset.step;
-    document.querySelectorAll('nav.steps span').forEach(x => x.classList.toggle('on', x === sp));
-  $('step1').classList.toggle('hidden', st !== '1'); $('step2').classList.toggle('hidden', st !== '2'); $('step3').classList.toggle('hidden', st !== '3'); $('step4').classList.toggle('hidden', st !== '4');
+function goStep(st) {
+  st = String(st);
+  document.querySelectorAll('nav.stepper .st').forEach(x => { const k = x.dataset.step; x.classList.toggle('on', k === st); x.classList.toggle('done', S.items.length > 0 && Number(k) < Number(st)); });
+  for (const k of ['1', '2', '3', '4']) $('step' + k).classList.toggle('hidden', st !== k);
   if (st === '2') renderAdj();
   if (st === '3') { renderAdj(); renderV3(); checkLawUpdates(); }
   if (st === '4') { renderAdj(); renderV4(); }
   window.scrollTo(0, 0);
-}));
+}
+document.querySelectorAll('nav.stepper .st').forEach(x => x.addEventListener('click', () => goStep(x.dataset.step)));
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { if (b.dataset.go !== '1' && !S.items.length) { alert('먼저 ① 불러오기에서 계획서를 올려 주세요.'); return; } goStep(b.dataset.go); } });
+
+/* ===================== 천 단위 쉼표 입력 ===================== */
+const fmtN = v => (v == null || v === '' || isNaN(v)) ? '' : Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 3 });
+function fmtMoneyInput(el) {
+  const raw = el.value, caret = el.selectionStart ?? raw.length;
+  const before = raw.slice(0, caret).replace(/[^\d.]/g, '').length;
+  const v = raw.replace(/[^\d.]/g, ''); const parts = v.split('.');
+  let out = parts[0].replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  if (parts.length > 1) out += '.' + parts.slice(1).join('').slice(0, 3);
+  el.value = out;
+  let k = 0, pos = 0; while (pos < out.length && k < before) { if (/[\d.]/.test(out[pos])) k++; pos++; }
+  try { el.setSelectionRange(pos, pos); } catch (e) { }
+}
+document.addEventListener('input', e => { if (e.target.classList && e.target.classList.contains('money')) fmtMoneyInput(e.target); });
 
 /* ===================== ② 조정: 계산 ===================== */
 S.adj = S.adj || { type: '정기조정', ym: '', infl: 0 };
@@ -659,7 +770,8 @@ function renderAdj() {
   snapshotOrig();
   $('adjType').value = S.adj.type; $('adjYM').value = S.adj.ym || ''; $('inflRate').value = S.adj.infl;
   const ci = S.adj.ci || {}; $('ciFromYM').value = ci.fromYM || (S.basic.history.length ? S.basic.history[S.basic.history.length - 1].ym : ''); $('ciFrom').value = ci.from ?? ''; $('ciToYM').value = ci.toYM || ''; $('ciTo').value = ci.to ?? '';
-  if (S.adj.inflSrc) $('inflNote').textContent = '근거: ' + S.adj.inflSrc;
+  $('inflNote').textContent = S.adj.infl ? `현재 적용: ${S.adj.infl}% (${S.adj.inflSrc || '직접 입력'})` : '현재 적용: 그대로(0%)';
+  document.querySelectorAll('#inflSeg button').forEach(b => b.classList.toggle('on', Number(b.dataset.infl) === Number(S.adj.infl || 0)));
   const sm = adjSummary(), B = S.basic, end = (B.useYear && B.period) ? B.useYear + B.period : null;
   const diff = (sm.before != null && sm.after != null) ? sm.after - sm.before : null;
   $('adjSummary').innerHTML = `<div>수선항목<b>${sm.n}건</b><span class="muted">신규 ${sm.nNew} · 삭제 ${sm.nDel}</span></div><div>직접 고친 항목<b>${sm.changed}건</b><span class="muted">단가 보정률 ${Number(S.adj.infl) || 0}% 별도</span></div>` +
@@ -668,11 +780,11 @@ function renderAdj() {
   S.items.forEach((it, i) => {
     const c = k => isChanged(it, k) ? 'chg' : '';
     const inp = (k, type, w) => `<input type="${type}" data-i="${i}" data-f="${k}" value="${esc(it[k] ?? '')}" class="${c(k)}" ${w ? `style="width:${w}px"` : ''}>`;
-    const parts = (it.parts || []).map((p, j) => `<div style="white-space:nowrap">${esc(p.spec)} <input type="number" data-i="${i}" data-p="${j}" data-f="qty" value="${p.qty ?? ''}" class="pq ${partChanged(it, j, 'qty') ? 'chg' : ''}">${esc(p.unit)} × <input type="number" data-i="${i}" data-p="${j}" data-f="price" value="${p.price ?? ''}" class="pp ${partChanged(it, j, 'price') ? 'chg' : ''}"></div>`).join('') || '<span class="muted">품목 없음</span>';
+    const parts = (it.parts || []).map((p, j) => `<div style="white-space:nowrap">${esc(p.spec)} <input type="text" inputmode="decimal" data-i="${i}" data-p="${j}" data-f="qty" value="${fmtN(p.qty)}" class="money pq ${partChanged(it, j, 'qty') ? 'chg' : ''}">${esc(p.unit)} × <input type="text" inputmode="decimal" data-i="${i}" data-p="${j}" data-f="price" value="${fmtN(p.price)}" class="money pp ${partChanged(it, j, 'price') ? 'chg' : ''}"></div>`).join('') || '<span class="muted">품목 없음</span>';
     const amtChg = it.orig && it.amount !== it.orig.amount;
     h += `<tr class="${it.deleted ? 'del' : ''} ${it.isNew ? 'new' : ''}"><td class="num">${i + 1}</td><td style="min-width:150px"><span class="muted">${esc(CAT_SHORT[it.cat] || it.cat)} · ${esc(it.gubun)}</span><br><b>${esc(it.name)}</b>${it.isNew ? ' <span class="badge b-ok">신규</span>' : ''}</td>
       <td>${inp('method', 'text', 92)}</td><td>${inp('rate', 'number', 70)}</td><td>${inp('cycle', 'number', 62)}</td><td>${inp('last', 'number', 82)}</td><td>${inp('next', 'number', 82)}${it.next && adjBaseYear() && it.next < adjBaseYear() && !it.deleted ? '<div class="badge b-err" style="margin-top:3px;white-space:normal">기준연도 이전 — 예정년도 직접 입력</div>' : ''}</td>
-      <td>${parts}</td><td><input type="number" data-i="${i}" data-f="est" value="${it.est ?? ''}" class="${it.est > 0 ? 'chg' : ''}" style="width:120px" placeholder="견적 시 입력"></td>
+      <td>${parts}</td><td><input type="text" inputmode="numeric" data-i="${i}" data-f="est" value="${fmtN(it.est)}" class="money ${it.est > 0 ? 'chg' : ''}" style="width:130px" placeholder="견적 시 입력"></td>
       <td class="num ${amtChg ? 'chg' : ''}"><b>${fmt(it.amount)}</b></td><td class="num muted">${it.orig ? fmt(it.orig.amount) : '-'}</td>
       <td><input type="text" data-i="${i}" data-f="reason" value="${esc(it.reason || '')}" style="width:150px" placeholder="바꾼 이유"></td>
       <td><input type="checkbox" data-i="${i}" data-f="deleted" ${it.deleted ? 'checked' : ''}></td></tr>`;
@@ -682,15 +794,16 @@ function renderAdj() {
 $('adjTable').addEventListener('change', e => {
   const t = e.target, i = +t.dataset.i, f = t.dataset.f; if (isNaN(i) || !f) return;
   const it = S.items[i];
-  if (t.dataset.p !== undefined) { it.parts[+t.dataset.p][f] = t.value === '' ? null : Number(t.value); }
+  if (t.dataset.p !== undefined) { it.parts[+t.dataset.p][f] = t.value === '' ? null : num(t.value); }
   else if (f === 'deleted') it.deleted = t.checked;
   else if (['method', 'reason'].includes(f)) it[f] = t.value;
-  else { it[f] = t.value === '' ? null : Number(t.value); if ((f === 'last' || f === 'cycle') && it.last && it.cycle) it.next = it.last + it.cycle; }
+  else { it[f] = t.value === '' ? null : num(t.value); if ((f === 'last' || f === 'cycle') && it.last && it.cycle) it.next = it.last + it.cycle; }
   renderAdj();
 });
 $('adjType').addEventListener('change', e => { S.adj.type = e.target.value; });
 $('adjYM').addEventListener('change', e => { S.adj.ym = e.target.value.trim(); renderAdj(); });
-$('inflRate').addEventListener('change', e => { S.adj.infl = Number(e.target.value) || 0; S.adj.inflSrc = '직접 입력'; renderAdj(); });
+$('inflRate').addEventListener('change', e => { S.adj.infl = Number(e.target.value) || 0; S.adj.inflSrc = S.adj.infl ? `단가 일괄 ${S.adj.infl}%` : ''; renderAdj(); });
+document.querySelectorAll('#inflSeg button').forEach(b => b.addEventListener('click', () => { S.adj.infl = Number(b.dataset.infl); S.adj.inflSrc = S.adj.infl ? `단가 일괄 ${S.adj.infl}%` : ''; renderAdj(); }));
 for (const id of ['ciFromYM', 'ciFrom', 'ciToYM', 'ciTo']) $(id).addEventListener('change', () => {
   const a = Number($('ciFrom').value), b = Number($('ciTo').value);
   S.adj.ci = { fromYM: $('ciFromYM').value.trim(), from: a || null, toYM: $('ciToYM').value.trim(), to: b || null };
@@ -698,15 +811,15 @@ for (const id of ['ciFromYM', 'ciFrom', 'ciToYM', 'ciTo']) $(id).addEventListene
   renderAdj();
 });
 $('nCat').innerHTML = CATS.map(c => `<option value="${c}">${CAT_LABEL[c]}</option>`).join('');
-$('btnAddToggle').addEventListener('click', () => $('addForm').classList.toggle('hidden'));
+$('btnAddToggle').addEventListener('click', () => { $('addForm').classList.toggle('hidden'); if (!$('addForm').classList.contains('hidden')) { $('addForm').scrollIntoView({ block: 'center' }); $('nName').focus(); } });
 $('btnAddItem').addEventListener('click', () => {
-  const v = id => $(id).value.trim(), n = id => v(id) === '' ? null : Number(v(id));
+  const v = id => $(id).value.trim(), n = id => v(id) === '' ? null : num(v(id));
   if (!v('nName')) { alert('수선항목 이름을 넣어 주세요.'); return; }
   const it = { isNew: true, cat: $('nCat').value, gubun: v('nGubun'), name: v('nName'), method: v('nMethod'), rate: n('nRate'), cycle: n('nCycle'), last: n('nLast'), next: null, est: n('nEst'), reason: v('nReason'), note: '', parts: [], locs: [], sumQty: [], src: '직접 추가' };
   if (it.last && it.cycle) it.next = it.last + it.cycle;
   if (v('nSpec') || n('nQty')) it.parts.push({ spec: v('nSpec'), qty: n('nQty'), unit: v('nUnit'), price: n('nPrice'), amt: (n('nQty') || 0) * (n('nPrice') || 0) });
   S.items.push(it);
-  ['nGubun', 'nName', 'nCycle', 'nLast', 'nSpec', 'nQty', 'nPrice', 'nEst', 'nReason'].forEach(id => $(id).value = '');
+  ['nGubun', 'nName', 'nCycle', 'nLast', 'nSpec', 'nQty', 'nUnit', 'nPrice', 'nEst', 'nReason'].forEach(id => $(id).value = '');
   $('addForm').classList.add('hidden'); renderAdj();
 });
 
@@ -877,7 +990,7 @@ function v3Data() {
 }
 function renderV3() {
   const B = S.basic, V = S.v3;
-  $('v3Tenant').checked = !!V.tenant; $('v3Owners').value = V.owners ?? ''; $('v3Acc').value = V.acc ?? ''; $('v3Bal').value = V.bal ?? ''; $('v3Exec').value = V.exec ?? '';
+  $('v3Tenant').checked = !!V.tenant; $('v3Owners').value = fmtN(V.owners); $('v3Acc').value = fmtN(V.acc); $('v3Bal').value = fmtN(V.bal); $('v3Exec').value = fmtN(V.exec);
   const D = v3Data();
   $('v3Proc').innerHTML = D.P.map(p => `<li><span class="badge b-${p.lv}">${LV_TXT[p.lv]}</span> ${esc(p.t)}</li>`).join('');
   $('v3ByulNote').innerHTML = `기준: 「공동주택관리법 시행규칙」 별표1 &lt;개정 ${BYUL1_DATE}&gt; (79개 기준행). 수선주기·수선율은 별표1을 원칙으로 하되 단지 사정에 따라 조정할 수 있으므로 <b>차이는 경고만</b> 표시합니다. 차이를 유지한다면 ② 화면 "조정 사유"에 이유를 적어 두세요 (④ 엑셀의 수립기준 시트 "변경 사유"로 들어갑니다).`;
@@ -905,11 +1018,11 @@ function renderV3() {
   const cnt = { err: D.P.filter(p => p.lv === 'err').length, warn: D.P.filter(p => p.lv === 'warn').length + D.nDiff };
   $('v3Summary').innerHTML = `<div>위반 의심<b style="color:var(--err)">${cnt.err}건</b></div><div>주의·경고<b style="color:var(--warn)">${cnt.warn}건</b><span class="muted">별표1 차이 ${D.nDiff}건 포함</span></div><div>별표1에 없는 항목<b>${D.nNone}건</b></div><div>계획서에 없는 별표1 공종<b>${D.miss.length}건</b></div>`;
 }
-$('v3Exec').addEventListener('change', e => { S.v3.exec = e.target.value === '' ? null : Number(e.target.value); renderV3(); });
+$('v3Exec').addEventListener('change', e => { S.v3.exec = e.target.value === '' ? null : num(e.target.value); renderV3(); });
 $('v3Tenant').addEventListener('change', e => { S.v3.tenant = e.target.checked; renderV3(); });
-$('v3Owners').addEventListener('change', e => { S.v3.owners = e.target.value ? Number(e.target.value) : null; renderV3(); });
-$('v3Acc').addEventListener('change', e => { S.v3.acc = e.target.value === '' ? null : Number(e.target.value); renderV3(); });
-$('v3Bal').addEventListener('change', e => { S.v3.bal = e.target.value === '' ? null : Number(e.target.value); renderV3(); });
+$('v3Owners').addEventListener('change', e => { S.v3.owners = e.target.value ? num(e.target.value) : null; renderV3(); });
+$('v3Acc').addEventListener('change', e => { S.v3.acc = e.target.value === '' ? null : num(e.target.value); renderV3(); });
+$('v3Bal').addEventListener('change', e => { S.v3.bal = e.target.value === '' ? null : num(e.target.value); renderV3(); });
 $('btnRateAdd').addEventListener('click', () => { S.v3.rates.push({ from: '', to: '', pct: null }); renderV3(); });
 $('v3Rates').addEventListener('change', e => { const k = e.target.dataset.r, f = e.target.dataset.f; if (k === undefined) return; S.v3.rates[+k][f] = f === 'pct' ? (e.target.value === '' ? null : Number(e.target.value)) : e.target.value.trim(); renderV3(); });
 $('v3Rates').addEventListener('click', e => { const k = e.target.dataset.rdel; if (k === undefined) return; S.v3.rates.splice(+k, 1); renderV3(); });
@@ -931,6 +1044,57 @@ $('btnV3Bal').addEventListener('click', async () => {
 });
 
 
+
+/* ===================== 관리규약 → 적립요율 자동 ===================== */
+function parseRuleRates(text) {
+  const t = String(text).replace(/\r/g, '');
+  const anchors = [...t.matchAll(/장기수선충당금의?\s*(세대별\s*부담액|요율|적립요율|적립)/g)].map(m => m.index);
+  const out = [], seen = new Set();
+  const reAbs = /(\d{4})\s*년\s*(\d{1,2})\s*월\s*(?:부터)?\s*[~∼～\-–]\s*(\d{4})\s*년\s*(\d{1,2})\s*월\s*(?:까지)?\s*[:：]?\s*([\d.]+)\s*(?:%|퍼센트)/g;
+  let clause = '';
+  for (const a of anchors.length ? anchors : [0]) {
+    const win = t.slice(a, a + 4000);
+    const found = [...win.matchAll(reAbs)];
+    if (found.length >= 2) {
+      clause = win.slice(0, Math.min(win.length, found[found.length - 1].index + found[found.length - 1][0].length + 20));
+      for (const m of found) {
+        const from = `${m[1]}-${String(m[2]).padStart(2, '0')}`, to = `${m[3]}-${String(m[4]).padStart(2, '0')}`;
+        if (seen.has(from + to)) continue; seen.add(from + to);
+        out.push({ from, to, pct: Number(m[5]) });
+      }
+      break;
+    }
+  }
+  return { rates: out.sort((x, y) => x.from < y.from ? -1 : 1), clause };
+}
+async function readRuleFile(f) {
+  const ext = f.name.toLowerCase().split('.').pop();
+  const buf = new Uint8Array(await f.arrayBuffer());
+  if (ext === 'pdf') { const { lines } = await pdfLines(buf); return lines.map(l => l.text).join('\n'); }
+  if (ext === 'hwpx') {
+    const zip = await JSZip.loadAsync(buf); let txt = '';
+    const names = Object.keys(zip.files).filter(n => /^Contents\/section\d+\.xml$/.test(n)).sort();
+    for (const n of names) { const x = await zip.file(n).async('string'); txt += x.replace(/<\/hp:p>/g, '\n').replace(/<[^>]+>/g, '') + '\n'; }
+    return txt;
+  }
+  if (ext === 'txt') return new TextDecoder().decode(buf);
+  if (ext === 'hwp') throw new Error('한글(.hwp)은 직접 읽을 수 없습니다. 한글에서 [다른 이름으로 저장 → PDF 또는 HWPX]로 저장해 올려 주세요.');
+  throw new Error('PDF·HWPX 파일만 올릴 수 있습니다.');
+}
+$('btnRuleUp').addEventListener('click', () => $('ruleFile').click());
+$('ruleFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  $('ruleMsg').innerHTML = '<br>⏳ 관리규약을 읽는 중…';
+  try {
+    const { rates, clause } = parseRuleRates(await readRuleFile(f));
+    if (!rates.length) { $('ruleMsg').innerHTML = `<br><span class="badge b-warn">못 찾음</span> "${esc(f.name)}"에서 "○○년 ○월부터 ~ ○○년 ○월까지 : ○○%" 형태의 적립요율 조항을 찾지 못했습니다. 아래 [+ 구간 직접 추가]로 넣어 주세요.`; return; }
+    S.v3.rates = rates; S.v3.ruleSrc = f.name;
+    const sum = rates.reduce((x, r) => x + r.pct, 0);
+    $('ruleMsg').innerHTML = `<br><span class="badge b-ok">자동 입력</span> <b>${esc(f.name)}</b>에서 ${rates.length}개 구간을 찾았습니다 (합계 ${sum.toFixed(2)}%). 원문과 맞는지 꼭 확인해 주세요.<details><summary>찾은 조항 원문 보기</summary><pre style="white-space:pre-wrap;font:inherit;font-size:13.5px">${esc(clause.slice(0, 1500))}</pre></details>`;
+    renderV3();
+  } catch (err) { $('ruleMsg').innerHTML = `<br><span class="badge b-err">오류</span> ${esc(err.message)}`; }
+});
+
 /* ===================== ④ 엑셀 출력 ===================== */
 S.v4 = S.v4 || {};
 function defTitle() { const ym = S.adj.ym || ''; const m = ym.match(/(\d{4})-(\d{2})/); return m ? `${m[1]}년 ${+m[2]}월 장기수선계획서(${S.adj.type})` : `장기수선계획서(${S.adj.type})`; }
@@ -939,7 +1103,8 @@ function renderV4() {
   const V4 = S.v4;
   $('v4Title').value = V4.title || defTitle(); $('v4Name').value = V4.name ?? (S.basic.name || ''); $('v4Mask').checked = !!V4.mask;
   $('v4Date').value = V4.date || ''; $('v4Author').value = V4.author || '';
-  $('v4Rule').value = V4.rule ?? (S.basic.smallLimit ? `기존 계획서 총론의 긴급공사·소액지출 기준 준용 (소액지출 한도 1회당 ${fmt(S.basic.smallLimit)}원, VAT 별도)` : '기존 계획서 총론의 긴급공사·소액지출 기준 준용');
+  $('v4Chongron').value = V4.chongron ?? (S.basic.chongron || '');
+  $('v4Sample').textContent = CH_SAMPLE;
   $('v4Opinion').value = V4.opinion ?? autoOpinion();
 }
 function autoOpinion() {
@@ -952,35 +1117,167 @@ function autoOpinion() {
   lines.push(`- 시행규칙 별표1(개정 ${BYUL1_DATE})과 수선주기·수선율이 다른 ${D.nDiff}건은 단지 여건을 고려한 조정이며, 사유는 수립기준 시트에 기재함.`);
   return lines.join('\n');
 }
-for (const [id, k] of [['v4Title', 'title'], ['v4Name', 'name'], ['v4Date', 'date'], ['v4Author', 'author'], ['v4Rule', 'rule'], ['v4Opinion', 'opinion']]) $(id).addEventListener('change', e => { S.v4[k] = e.target.value; });
+for (const [id, k] of [['v4Title', 'title'], ['v4Name', 'name'], ['v4Date', 'date'], ['v4Author', 'author'], ['v4Chongron', 'chongron'], ['v4Opinion', 'opinion']]) $(id).addEventListener('change', e => { S.v4[k] = e.target.value; });
 $('v4Mask').addEventListener('change', e => { S.v4.mask = e.target.checked; });
 
+
+const CH_ADD = {
+  emer: `□ 긴급공사
+  1) 공용부분 주요시설이 예기치 못한 사고·고장으로 수선주기가 도래하지 않았으나 긴급히 교체·보수가 필요한 경우, 장기수선계획에 반영된 항목에 한하여 입주자대표회의 의결을 거쳐 장기수선충당금으로 우선 집행하고, 최초로 도래하는 조정(정기 또는 수시) 시 장기수선계획에 반영한다.
+  2) 대상(예): 지붕·외벽 누수, 변전설비 고장으로 수전 불가, 승강기 고장으로 안전 위험, 급수설비 고장으로 급수 불가, 난방·급탕설비 고장 또는 배관 누수, 소방설비 고장, 옥외 부대·복리시설 안전 위험
+  3) 입주자대표회의 의결을 기다릴 수 없는 긴박한 경우에는 선 조치 후 사후 승인을 받는다.`,
+  small: () => `□ 소액지출
+  1) 별표1 공사항목 중 단지에 설치된 단위 개수가 많고 단가가 소액이며 반복 교체가 필요한 항목(예: 화재감지기, 스프링클러 헤드, 스피커, CCTV 카메라)의 일부 교체·수리는 장기수선공사 관리대장에 기록한 뒤 장기수선충당금으로 선 집행하고, 차기 장기수선계획 검토·조정 시 반영한다.
+  2) 사용 요건: 장기수선계획에 포함된 항목일 것, 입주자대표회의 의결로 승인받을 것
+  3) 사용 금액 범위: ${S.basic.smallLimit ? `1회당 ${fmt(S.basic.smallLimit)}원(VAT 별도) 이내` : '① 1회 300만원 미만, ② 항목별 장기수선공사비의 10% 이내 중 적은 금액, 연간 총 3,000만원 미만'}`,
+  design: `□ 각 공사항목의 설계 및 감리비용은 수선계획금액에 포함된 것으로 보아 장기수선충당금으로 지출할 수 있다.`,
+  safety: `□ 「산업안전보건법」상 건설재해예방 기술지도가 필요한 공사의 기술지도 비용은 수선계획금액에 포함된 것으로 보아 장기수선충당금으로 지출할 수 있다.`,
+  maint: `□ 별표1 및 본 계획의 수선항목·수선방법 이외의 단순 소모성 부품 교체는 장기수선계획에 반영하지 않고 수선유지비로 지출할 수 있다.`,
+  kapt: `□ 공용부분 시설의 교체·보수 실적은 시설별로 이력관리하고 공동주택관리정보시스템(K-apt)에 등록하며(영 제32조제2항), 정기검토 시 이를 대조하여 최종수선년도를 갱신한다.`,
+};
+const CH_SAMPLE = `Ⅰ. 장기수선계획 수립기준
+  1. 「공동주택관리법 시행규칙」 [별표1] 장기수선계획의 수립기준을 원칙으로 하되 단지 현황을 고려하여 수립하며, 단지 사정에 따라 입주자대표회의 의결로 [별표1] 이외의 항목을 추가할 수 있다.
+  2. 장기수선계획은 직전 정기검토 시점부터 36개월마다 검토하고 필요한 경우 관리주체가 조정안을 작성하여 입주자대표회의 의결로 조정한다(법 제29조제2항, 규칙 제7조제2항). 3년이 지나기 전 조정은 전체 입주자 과반수의 서면동의를 받아야 하며(법 제29조제3항), 수시조정은 정기검토 기산점을 바꾸지 않는다.
+  3. 수선주기와 수선율은 [별표1]을 준용하되 시설물의 상태를 객관적으로 판단하여 조정할 수 있으며, 조정 사유는 검토서에 기록·보관한다.
+  4. 단가는 물가정보지의 재료비·노무비와 조달청 원가계산 기준을 반영하여 산정하고, 견적이 있는 공사는 견적금액을 적용한다.
+  5. 면적과 수량은 설계도면과 현장 실사를 기준으로 산출한다.
+  6. 계획기간은 사용검사일부터 ○○년으로 한다.
+
+Ⅱ. 장기수선충당금의 적립과 사용
+  1. 장기수선충당금은 영 제31조제3항의 산식과 관리규약의 연차별 적립요율에 따라 산정·적립한다.
+  2. 장기수선충당금은 관리주체가 사용계획서를 작성하고 입주자대표회의 의결을 거쳐 사용한다(영 제31조제5항).
+
+Ⅲ. 긴급공사 · Ⅳ. 소액지출 · Ⅴ. 기타
+  (아래 [보완 문구 추가] 버튼의 긴급공사·소액지출·설계감리비·재해예방 기술지도비·소모성 부품·유지관리이력 문구를 이어 붙여 완성합니다.)`;
+document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+  const v = CH_ADD[b.dataset.add]; const txt = typeof v === 'function' ? v() : v;
+  const ta = $('v4Chongron'); ta.value = (ta.value.trim() ? ta.value.trim() + '\n\n' : '') + txt; S.v4.chongron = ta.value; ta.scrollTop = ta.scrollHeight;
+}));
+$('btnUseSample').addEventListener('click', () => { if ($('v4Chongron').value.trim() && !confirm('지금 총론 내용을 우수 예시로 바꿀까요?')) return; $('v4Chongron').value = CH_SAMPLE; S.v4.chongron = CH_SAMPLE; });
+
 const BORDER = { top: { style: 'thin', color: { rgb: 'B7C0CA' } }, bottom: { style: 'thin', color: { rgb: 'B7C0CA' } }, left: { style: 'thin', color: { rgb: 'B7C0CA' } }, right: { style: 'thin', color: { rgb: 'B7C0CA' } } };
+let XL_META = '', XL_HEADER = '';
+const XC = { navy: '13294B', blue: '1F4E79', light: 'EEF2F7', zebra: 'F7F9FC', sub: 'DCE6F2', line: 'C9D3E0', col0: 'F2F5F9', white: 'FFFFFF', gray: '5B6B7F' };
+const XF = (sz, bold, color) => ({ name: '맑은 고딕', sz, bold: !!bold, color: { rgb: color || '1D2329' } });
 function mkSheet(aoa, o = {}) {
+  let shift = 0;
+  if (o.title && XL_META) { aoa = [aoa[0], [XL_META], ...aoa.slice(1)]; shift = 1; }
+  const head = (o.head || []).map(r => r >= 1 ? r + shift : r), sub = (o.sub || []).map(r => r >= 1 ? r + shift : r);
   const ws = XLSX.utils.aoa_to_sheet(aoa);
   const rng = XLSX.utils.decode_range(ws['!ref'] || 'A1');
-  for (let r = rng.s.r; r <= rng.e.r; r++) for (let c = rng.s.c; c <= rng.e.c; c++) {
-    const a = XLSX.utils.encode_cell({ r, c }); const cell = ws[a]; if (!cell) continue;
-    const head = (o.head || []).includes(r), title = r === 0 && o.title;
-    const st = { font: { name: '맑은 고딕', sz: title ? 14 : 10, bold: head || title || (o.boldCol0 && c === 0) }, alignment: { vertical: 'center', wrapText: true, horizontal: head ? 'center' : undefined } };
-    if (!title) st.border = BORDER;
-    if (head) st.fill = { fgColor: { rgb: 'DDE6F0' } };
-    if ((o.sub || []).includes(r)) { st.fill = { fgColor: { rgb: 'F2F5F8' } }; st.font.bold = true; }
-    if (cell.t === 'n') { st.numFmt = (o.pct || []).includes(c) ? '0.00' : (o.dec || []).includes(c) ? '#,##0.00' : (o.year || []).includes(c) ? '0' : '#,##0'; st.alignment.horizontal = 'right'; }
-    cell.s = st;
+  const ncol = Math.max((o.widths || []).length, rng.e.c + 1);
+  const lastHead = head.length ? Math.max(...head) : (o.title ? shift : -1);
+  const thin = { style: 'thin', color: { rgb: XC.line } }, B4 = { top: thin, bottom: thin, left: thin, right: thin };
+  for (let r = rng.s.r; r <= rng.e.r; r++) {
+    const isTitle = r === 0 && o.title, isMeta = shift && r === 1, isHead = head.includes(r), isSub = sub.includes(r);
+    const rowEmpty = !aoa[r] || aoa[r].every(v => v === '' || v == null);
+    for (let c = 0; c < ncol; c++) {
+      const ad = XLSX.utils.encode_cell({ r, c });
+      if (!ws[ad]) { if (isTitle || isMeta || isHead || isSub || (!rowEmpty && r > lastHead)) ws[ad] = { t: 's', v: '' }; else continue; }
+      const cell = ws[ad]; let st;
+      if (isTitle) st = { font: XF(16, 1, XC.white), fill: { fgColor: { rgb: XC.navy } }, alignment: { vertical: 'center', horizontal: 'left', indent: 1 } };
+      else if (isMeta) st = { font: XF(9, 0, XC.gray), fill: { fgColor: { rgb: XC.light } }, alignment: { vertical: 'center', horizontal: 'left', indent: 1 } };
+      else if (isHead) st = { font: XF(10, 1, XC.white), fill: { fgColor: { rgb: XC.blue } }, alignment: { vertical: 'center', horizontal: 'center', wrapText: true }, border: B4 };
+      else if (rowEmpty) continue;
+      else {
+        st = { font: XF(10, (o.boldCol0 && c === 0) || isSub, (o.boldCol0 && c === 0) ? XC.navy : undefined), alignment: { vertical: 'center', wrapText: true }, border: B4 };
+        if (isSub) st.fill = { fgColor: { rgb: XC.sub } };
+        else if (o.boldCol0 && c === 0) st.fill = { fgColor: { rgb: XC.col0 } };
+        else if ((r - lastHead) % 2 === 0) st.fill = { fgColor: { rgb: XC.zebra } };
+        if (cell.t === 'n') { st.numFmt = (o.pct || []).includes(c) ? '0.00' : (o.dec || []).includes(c) ? '#,##0.00' : (o.year || []).includes(c) ? '0' : '#,##0'; st.alignment.horizontal = 'right'; }
+        else if ((o.center || []).includes(c)) st.alignment.horizontal = 'center';
+      }
+      cell.s = st;
+    }
   }
   if (o.widths) ws['!cols'] = o.widths.map(w => ({ wch: w }));
-  if (o.title) ws['!merges'] = (ws['!merges'] || []).concat([{ s: { r: 0, c: 0 }, e: { r: 0, c: Math.max(1, (o.widths || [1, 1]).length - 1) } }]);
+  const merges = [];
+  if (o.title) merges.push({ s: { r: 0, c: 0 }, e: { r: 0, c: ncol - 1 } });
+  if (shift) merges.push({ s: { r: 1, c: 0 }, e: { r: 1, c: ncol - 1 } });
+  ws['!merges'] = (ws['!merges'] || []).concat(merges);
+  const rows = []; if (o.title) rows[0] = { hpt: 34 }; if (shift) rows[1] = { hpt: 20 }; head.forEach(r => rows[r] = { hpt: 32 });
+  ws['!rows'] = rows;
+  ws['!margins'] = { left: 0.4, right: 0.4, top: 0.55, bottom: 0.55, header: 0.25, footer: 0.25 };
+  ws['!_opts'] = { landscape: !o.portrait, titleRows: lastHead + 1, freezeRow: o.noFreeze ? 0 : lastHead + 1, freezeCol: (o.freeze && o.freeze.xSplit) || 0 };
   return ws;
+}
+function mkCover(info) {
+  const aoa = [[''], ['', '장기수선계획서'], ['', info.title], ['', info.name], [''],
+    ['', '조정 구분', info.type], ['', '조정 기준연월', info.ym], ['', '사용검사일', info.useDate], ['', '세대수 · 총 공급면적', info.hhArea], ['', '조정일', info.date], ['', '작성', info.author], [''],
+    ['', '목 차'], ['', 'No', '시트', '주요 내용']];
+  const toc = [['1', '총론', '계획기간·공사비 총액·적립요율·총론(긴급공사·소액지출)·검토의견'], ['2', '조정이력', '최초수립부터 본 조정안까지'], ['3', '수립기준', '시행규칙 별표1 표준 ↔ 변경 주기·수선율·사유'], ['4', '항목별 수선계획', '최종수선년도·공사 예정년도·수선계획금액'], ['5', '품목 산출내역', '수량 × 단가'], ['6', '연차별 수선계획', '연도별 수선금액'], ['7', '장충금 적립계획', '구간별 ㎡당·평형별 월 장충금'], ['8', '신구대비표', '원 계획 대비 변경 내용과 사유'], ['9', '검토서', '항목별 검토내용'], ['10', '법령 검증', '절차 요건·별표1 미반영 공종·기준 법령']];
+  toc.forEach(t => aoa.push(['', ...t]));
+  aoa.push(['']); aoa.push(['', '본 계획서는 관리주체가 작성한 조정안이며 입주자대표회의 의결로 확정합니다(공동주택관리법 시행규칙 제7조제2항). 금액은 참고용입니다.']);
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  const thin = { style: 'thin', color: { rgb: XC.line } }, B4 = { top: thin, bottom: thin, left: thin, right: thin };
+  const put = (r, c, st) => { const ad = XLSX.utils.encode_cell({ r, c }); if (!ws[ad]) ws[ad] = { t: 's', v: '' }; ws[ad].s = st; };
+  for (let c = 1; c <= 3; c++) { put(1, c, { font: XF(26, 1, XC.white), fill: { fgColor: { rgb: XC.navy } }, alignment: { vertical: 'center', horizontal: 'center' } }); put(2, c, { font: XF(13, 0, XC.white), fill: { fgColor: { rgb: XC.blue } }, alignment: { vertical: 'center', horizontal: 'center' } }); put(3, c, { font: XF(18, 1, XC.navy), alignment: { vertical: 'center', horizontal: 'center' } }); }
+  for (let r = 5; r <= 10; r++) { put(r, 1, { font: XF(11, 1, XC.navy), fill: { fgColor: { rgb: XC.col0 } }, alignment: { vertical: 'center', indent: 1 }, border: B4 }); put(r, 2, { font: XF(11), alignment: { vertical: 'center', indent: 1 }, border: B4 }); put(r, 3, { border: B4 }); }
+  for (let c = 1; c <= 3; c++) { put(12, c, { font: XF(13, 1, XC.navy), border: { bottom: { style: 'medium', color: { rgb: XC.navy } } } }); put(13, c, { font: XF(10, 1, XC.white), fill: { fgColor: { rgb: XC.blue } }, alignment: { horizontal: 'center', vertical: 'center' }, border: B4 }); }
+  for (let r = 14; r < 14 + toc.length; r++) for (let c = 1; c <= 3; c++) put(r, c, { font: XF(10.5, c === 2), fill: (r % 2) ? { fgColor: { rgb: XC.zebra } } : undefined, alignment: { vertical: 'center', horizontal: c === 1 ? 'center' : 'left', indent: c === 1 ? 0 : 1 }, border: B4 });
+  for (let c = 1; c <= 3; c++) put(15 + toc.length, c, { font: XF(9, 0, XC.gray), alignment: { wrapText: true, vertical: 'top' } });
+  ws['!merges'] = [1, 2, 3].map(r => ({ s: { r, c: 1 }, e: { r, c: 3 } })).concat([5, 6, 7, 8, 9, 10].map(r => ({ s: { r, c: 2 }, e: { r, c: 3 } }))).concat([12].map(r => ({ s: { r, c: 1 }, e: { r, c: 3 } }))).concat([{ s: { r: 15 + toc.length, c: 1 }, e: { r: 15 + toc.length, c: 3 } }]);
+  ws['!cols'] = [{ wch: 3 }, { wch: 22 }, { wch: 24 }, { wch: 52 }];
+  const rows = []; rows[0] = { hpt: 30 }; rows[1] = { hpt: 58 }; rows[2] = { hpt: 28 }; rows[3] = { hpt: 46 }; rows[4] = { hpt: 24 }; for (let r = 5; r <= 10; r++) rows[r] = { hpt: 24 }; rows[12] = { hpt: 30 }; rows[13] = { hpt: 24 }; for (let r = 14; r < 14 + toc.length; r++) rows[r] = { hpt: 22 }; rows[15 + toc.length] = { hpt: 36 };
+  ws['!rows'] = rows;
+  ws['!margins'] = { left: 0.6, right: 0.6, top: 0.7, bottom: 0.7, header: 0.3, footer: 0.3 };
+  ws['!_opts'] = { landscape: false, titleRows: 0, freezeRow: 0, freezeCol: 0 };
+  return ws;
+}
+const xmlEsc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const colL = n => { let s = ''; n++; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+async function writeStyledXlsx(wb, file) {
+  const opts = wb.SheetNames.map(n => ({ name: n, ...(wb.Sheets[n]['!_opts'] || {}) }));
+  wb.SheetNames.forEach(n => delete wb.Sheets[n]['!_opts']);
+  const data = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+  const zip = await JSZip.loadAsync(data);
+  let wbx = await zip.file('xl/workbook.xml').async('string');
+  const rels = await zip.file('xl/_rels/workbook.xml.rels').async('string');
+  const sheetTags = [...wbx.matchAll(/<sheet\b[^>]*\/>/g)].map(m => m[0]);
+  const defs = [];
+  for (let i = 0; i < sheetTags.length; i++) {
+    const tag = sheetTags[i]; const rid = (tag.match(/r:id="([^"]+)"/) || [])[1]; const nm = (tag.match(/name="([^"]+)"/) || [])[1];
+    const tgt = (rels.match(new RegExp('<Relationship[^>]*Id="' + rid + '"[^>]*/>')) || [''])[0].match(/Target="([^"]+)"/)[1];
+    const path = 'xl/' + tgt.replace(/^\/?xl\//, '');
+    let x = await zip.file(path).async('string');
+    const o = opts[i] || {};
+    if (/<sheetPr\b[^>]*\/>/.test(x)) x = x.replace(/<sheetPr\b([^>]*)\/>/, '<sheetPr$1><pageSetUpPr fitToPage="1"/></sheetPr>');
+    else if (/<sheetPr\b[^>]*>/.test(x)) x = x.replace(/<sheetPr\b([^>]*)>/, '<sheetPr$1><pageSetUpPr fitToPage="1"/>');
+    else x = x.replace(/(<worksheet\b[^>]*>)/, '$1<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>');
+    const fr = o.freezeRow || 0, fc = o.freezeCol || 0;
+    const pane = (fr || fc) ? `<pane${fc ? ` xSplit="${fc}"` : ''}${fr ? ` ySplit="${fr}"` : ''} topLeftCell="${colL(fc)}${fr + 1}" activePane="${fc && fr ? 'bottomRight' : fr ? 'bottomLeft' : 'topRight'}" state="frozen"/>` : '';
+    const sv = `<sheetViews><sheetView workbookViewId="0" showGridLines="0"${i === 0 ? ' tabSelected="1"' : ''}>${pane}</sheetView></sheetViews>`;
+    if (/<sheetViews>[\s\S]*?<\/sheetViews>/.test(x)) x = x.replace(/<sheetViews>[\s\S]*?<\/sheetViews>/, sv);
+    else if (/<dimension\b[^>]*\/>/.test(x)) x = x.replace(/(<dimension\b[^>]*\/>)/, '$1' + sv);
+    else x = x.replace(/(<\/sheetPr>)/, '$1' + sv);
+    x = x.replace(/<printOptions\b[^>]*\/>/g, '').replace(/<pageMargins\b[^>]*\/>/g, '').replace(/<pageSetup\b[^>]*\/>/g, '').replace(/<headerFooter>[\s\S]*?<\/headerFooter>/g, '');
+    const mg = i === 0 ? 'left="0.6" right="0.6" top="0.7" bottom="0.7"' : 'left="0.4" right="0.4" top="0.55" bottom="0.55"';
+    const pg = `<printOptions horizontalCentered="1"/><pageMargins ${mg} header="0.25" footer="0.25"/><pageSetup paperSize="9" orientation="${o.landscape ? 'landscape' : 'portrait'}" fitToWidth="1" fitToHeight="0"/><headerFooter><oddHeader>&amp;L&amp;8${xmlEsc(XL_HEADER)}&amp;R&amp;8${xmlEsc(nm)}</oddHeader><oddFooter>&amp;C&amp;9- &amp;P / &amp;N -</oddFooter></headerFooter>`;
+    if (/<\/mergeCells>/.test(x)) x = x.replace(/<\/mergeCells>/, '</mergeCells>' + pg);
+    else x = x.replace(/<\/sheetData>|<sheetData\/>/, m => m + pg);
+    zip.file(path, x);
+    if (o.titleRows) defs.push(`<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${nm.replace(/'/g, "''")}'!$1:$${o.titleRows}</definedName>`);
+  }
+  if (defs.length) {
+    if (/<definedNames>/.test(wbx)) wbx = wbx.replace(/<definedNames>/, '<definedNames>' + defs.join(''));
+    else wbx = wbx.replace(/<\/sheets>/, '</sheets><definedNames>' + defs.join('') + '</definedNames>');
+    zip.file('xl/workbook.xml', wbx);
+  }
+  const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const aEl = document.createElement('a'); aEl.href = URL.createObjectURL(blob); aEl.download = file; document.body.appendChild(aEl); aEl.click(); setTimeout(() => { URL.revokeObjectURL(aEl.href); aEl.remove(); }, 2000);
 }
 function buildFinal() {
   const B = S.basic, V = S.v3, V4 = S.v4, live = S.items.filter(i => !i.deleted), D = v3Data(), sm = adjSummary();
   const name = V4.mask ? '○○아파트' : ($('v4Name').value || B.name || ''), title = $('v4Title').value || defTitle();
   const base = adjBaseYear(), end = D.end, wb = XLSX.utils.book_new();
+  const today = new Date().toISOString().slice(0, 10);
+  XL_META = `${name}  ·  ${title}  ·  조정 기준연월 ${S.adj.ym || '-'}  ·  조정일 ${$('v4Date').value || today}  ·  작성 ${$('v4Author').value || '-'}`;
+  XL_HEADER = `${name} ${title}`;
+  XLSX.utils.book_append_sheet(wb, mkCover({ title, name, type: S.adj.type, ym: S.adj.ym || '-', useDate: B.useDate || '-', hhArea: `${B.totalHH ? fmt(B.totalHH) + '세대' : '-'} · ${D.area ? fmt(D.area) + '㎡' : '-'}`, date: $('v4Date').value || today, author: $('v4Author').value || '' }), '표지');
   const occ = it => (base && end) ? occurrences({ next: it.next, cycle: it.cycle }, base, end) : [];
   const catTot = {}; for (const it of live) catTot[it.cat] = (catTot[it.cat] || 0) + occ(it).length * (it.amount || 0);
   // 1 총론
-  const a1 = [[`${name} ${title} — 총론`], ['구분', '내용'],
+  const a1 = [['총론'], ['구분', '내용'],
     ['조정 구분', S.adj.type], ['단지명', name], ['사용검사일', B.useDate || ''], ['총 계획기간', B.period ? `${B.period}년 (${B.useYear} ~ ${end})` : ''], ['총 공급면적(㎡)', D.area || ''], ['세대수', B.totalHH || ''],
     ['조정 기준연월', S.adj.ym || ''], ['장기수선공사비 총액(원)', D.total ?? '(집행 누계 입력 필요)'], ['장기수선충당금 집행 누계(원)', D.exec ?? ''], ['장기수선충당금 적립 잔액(원)', V.bal ?? ''], ['적립필요금액(원, 잔여 예정공사)', D.remain ?? ''],
     [], ['수선항목 분류별 장기수선공사비(적립필요금액, 원)', '']];
@@ -989,16 +1286,18 @@ function buildFinal() {
   a1.push([]); const rh = a1.length; a1.push(['관리규약 상 장기수선충당금 적립요율 및 산정금액', '']); subRows.push(rh);
   for (const f of D.fund) a1.push([`${f.from} ~ ${f.to} (${f.months ?? '-'}개월)`, `요율 ${f.pct}% (누계 ${f.cum.toFixed(2)}%) · ${f.past ? '지난 구간(재산정 대상 아님)' : `㎡당 월 ${f.perM2 != null ? f.perM2.toFixed(2) : '-'}원`}${f.current ? '  ← 현재 적용 구간' : ''}`]);
   a1.push([]);
-  a1.push(['긴급공사·소액지출 기준', $('v4Rule').value]);
+  const chText = ($('v4Chongron').value || '').trim();
+  if (chText) { a1.push([]); subRows.push(a1.length); a1.push(['총론 (기존 계획서 총론 + 보완)', '']); chText.split(/\n+/).filter(t => t.trim()).forEach((t, k) => a1.push([k === 0 ? '총론' : '', t])); }
+  a1.push([]);
   a1.push(['검토의견', $('v4Opinion').value]);
   a1.push(['단가 보정', S.adj.infl ? `${S.adj.infl}% (${S.adj.inflSrc || ''})` : '없음']);
   a1.push(['기준 법령', '공동주택관리법·시행령 2026.7.1. 시행, 시행규칙(별표1 장기수선계획 수립기준) 2026.7.30. 시행']);
   a1.push(['조정일', $('v4Date').value]); a1.push(['조정자(작성)', $('v4Author').value]);
   a1.push(['비고', '본 계획서는 「장기수선계획 조정 도우미 래온」으로 작성한 조정안이며, 금액은 참고용입니다. 관리주체가 작성하고 입주자대표회의 의결로 확정합니다(규칙 제7조제2항).']);
-  XLSX.utils.book_append_sheet(wb, mkSheet(a1, { title: 1, head: [1], sub: subRows, widths: [42, 90], boldCol0: 1 }), '1.총론');
+  XLSX.utils.book_append_sheet(wb, mkSheet(a1, { title: 1, head: [1], sub: subRows, widths: [34, 92], boldCol0: 1, portrait: 1, noFreeze: 1 }), '1.총론');
   // 2 조정이력
   const a2 = [['조정이력'], ['구분', '계획서', '기준연월']].concat((B.history || []).map(h => [h.type, h.title, h.ym])).concat([[S.adj.type, title + ' (본 조정안)', S.adj.ym || '']]);
-  XLSX.utils.book_append_sheet(wb, mkSheet(a2, { title: 1, head: [1], widths: [12, 46, 12] }), '2.조정이력');
+  XLSX.utils.book_append_sheet(wb, mkSheet(a2, { title: 1, head: [1], widths: [14, 52, 14], portrait: 1, center: [0, 2] }), '2.조정이력');
   // 3 수립기준
   const a3 = [['장기수선계획 수립기준 (시행규칙 별표1 표준 ↔ 본 계획 변경)'], ['분류', '구분', '수선항목', '별표1 공사종별', '수선방법', '표준 수선주기(년)', '표준 수선율(%)', '변경 수선주기(년)', '변경 수선율(%)', '변경 사유']];
   for (const { it, b, d } of D.rows) a3.push([CAT_LABEL[it.cat] || it.cat, it.gubun, it.name, b ? b.kind : '(별표1 외 항목)', it.method, b ? Number(b.cycle) : '', b ? Number(b.rate) : '', it.cycle, it.rate, d.length ? (it.reason || '단지 여건을 고려한 조정 (사유 기재 필요)') : (b ? '' : (it.reason || '단지 사정에 따라 추가한 항목'))]);
@@ -1071,7 +1370,7 @@ function buildFinal() {
 }
 $('btnFinal').addEventListener('click', () => {
   if (!S.items.length) { alert('먼저 계획서를 불러와 주세요.'); return; }
-  try { const { wb, file } = buildFinal(); XLSX.writeFile(wb, file); $('v4Msg').textContent = `내려받음: ${file}`; }
+  try { const { wb, file } = buildFinal(); writeStyledXlsx(wb, file).then(() => { $('v4Msg').textContent = `내려받음: ${file}`; }).catch(err => { console.error(err); $('v4Msg').textContent = '오류: ' + err.message; }); }
   catch (e) { console.error(e); $('v4Msg').textContent = '오류: ' + e.message; }
 });
 
