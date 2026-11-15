@@ -113,7 +113,7 @@
 </head>
 <body>
 <header class="top">
-  <div class="ttl"><h1>장기수선계획 조정 도우미 래온 <span style="font-size:13px;font-weight:400;opacity:.75">v1.4</span></h1>
+  <div class="ttl"><h1>장기수선계획 조정 도우미 래온 <span style="font-size:13px;font-weight:400;opacity:.75">v1.5</span></h1>
   <p>정기조정·수시조정 조정안을 4단계로 만듭니다 · 모든 파일은 이 브라우저 안에서만 처리됩니다 · 계산 결과는 참고용이며 최종 확인 책임은 관리주체에 있습니다</p></div>
   <div id="fsCtl">글자 <button data-z="0.9">작게</button><button data-z="1">보통</button><button data-z="1.15">크게</button><button data-z="1.3">아주 크게</button></div>
 </header>
@@ -182,6 +182,9 @@
     </div>
   </div>
   <div id="aptAuto" style="margin:10px 0"></div>
+  <div class="card-head" style="margin-top:6px"><h3 style="margin:0">K-apt 단지 기본정보</h3><div class="right"><button class="pri" id="btnKaptInfo">K-apt에서 단지 기본정보 불러오기</button></div></div>
+  <div class="coach">총론 PDF가 없거나 값이 빠졌을 때 K-apt(공동주택관리정보시스템)에 등록된 사용승인일·세대수·면적 등을 불러와 <b>빈 칸만</b> 채웁니다. 계획서 값과 다르면 "다름"으로 알려 드립니다. 연결 설정의 인증키와 우리 단지 선택이 필요합니다. <span id="kaptInfoMsg"></span></div>
+  <div id="kaptInfoBox"></div>
   <h3>관리면적(타입별 주택공급면적)</h3>
   <div id="areaTable"></div>
   <h3>조정이력</h3>
@@ -629,7 +632,7 @@ function validate() {
 function render() {
   const B = S.basic;
   validate();
-  $('secBasic').classList.toggle('hidden', !(B.name || B.types.length || S.items.length));
+  $('secBasic').classList.toggle('hidden', false);
   $('basicKv').innerHTML = [['단지명', B.name], ['위치', B.addr], ['계획서', B.planTitle], ['사용검사일', B.useDate], ['세대수', B.totalHH ? fmt(B.totalHH) + '세대' : ''], ['소액지출 한도', B.smallLimit ? fmt(B.smallLimit) + '원(VAT별도)' : '']].map(([k, v]) => `<div>${k}</div><div>${esc(v || '-')}</div>`).join('');
   $('inUseYear').value = B.useYear ?? ''; $('inPeriod').value = B.period ?? ''; $('inBaseYear').value = B.baseYear ?? ''; $('inArea').value = fmtN(B.totalArea);
   $('outEndYear').textContent = S.check.endYear ? S.check.endYear + '년' : '-';
@@ -701,9 +704,9 @@ for (const [id, key] of [['inUseYear', 'useYear'], ['inPeriod', 'period'], ['inB
 const download = (wb, name) => XLSX.writeFile(wb, name);
 $('btnTemplate').addEventListener('click', () => download(buildWorkbook(false), '장기수선계획_표준입력양식.xlsx'));
 $('btnExportParsed').addEventListener('click', () => download(buildWorkbook(true), `판독결과_${S.basic.name || '단지'}.xlsx`));
-$('btnSaveJson').addEventListener('click', () => { const blob = new Blob([JSON.stringify({ v: 4, basic: S.basic, items: S.items, summary: S.summary, adj: S.adj, v3: S.v3, v4: S.v4 }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `장기수선계획_작업_${S.basic.name || '단지'}.json`; a.click(); });
+$('btnSaveJson').addEventListener('click', () => { const blob = new Blob([JSON.stringify({ v: 5, basic: S.basic, items: S.items, summary: S.summary, adj: S.adj, v3: S.v3, v4: S.v4, kaptInfo: S.kaptInfo }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `장기수선계획_작업_${S.basic.name || '단지'}.json`; a.click(); });
 $('btnLoadJson').addEventListener('click', () => $('fileJson').click());
-$('fileJson').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; const d = JSON.parse(await f.text()); Object.assign(S.basic, d.basic); S.items = d.items || []; S.summary = d.summary || {}; if (d.adj) S.adj = d.adj; if (d.v3) S.v3 = d.v3; if (d.v4) S.v4 = d.v4; render(); if (!$('step2').classList.contains('hidden')) renderAdj(); });
+$('fileJson').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; const d = JSON.parse(await f.text()); Object.assign(S.basic, d.basic); S.items = d.items || []; S.summary = d.summary || {}; if (d.adj) S.adj = d.adj; if (d.v3) S.v3 = d.v3; if (d.v4) S.v4 = d.v4; if (d.kaptInfo) S.kaptInfo = d.kaptInfo; render(); if (!$('step2').classList.contains('hidden')) renderAdj(); });
 
 /* ===================== 화면 전환 ===================== */
 function goStep(st) {
@@ -951,6 +954,12 @@ function v3Data() {
   const nNew = live.filter(i => i.isNew).length;
   if (nNew && S.adj.type === '정기조정') push('ok', `신규 항목 ${nNew}건: 3년 정기조정 때 새 항목을 추가하는 것은 입주자 서면동의가 필요 없습니다. (법제처 24-0602)`);
   if (V.tenant) push('warn', '사용자인 동별대표자가 과반수 → 장기수선계획 조정은 전체 입주자 과반수 서면동의를 받아 그 동의 내용대로 의결해야 합니다. (영 제14조제3항)');
+  const KI = S.kaptInfo;
+  if (KI) {
+    const ev = (Number(KI.groundElChargerCnt) || 0) + (Number(KI.undergroundElChargerCnt) || 0);
+    if (ev && !live.some(i => /전기자동차|전기차|충전기/.test(i.name))) push('warn', `K-apt에 전기차 충전기 지상 ${KI.groundElChargerCnt || 0}대·지하 ${KI.undergroundElChargerCnt || 0}대가 등록되어 있으나 계획서에 항목이 없습니다. 공동주택이 직접 설치·운영하는 충전기라면 별표1 "전기자동차의 고정형 충전기"(부분수선 5년 10%, 전면교체 10년 100%) 반영을 검토하세요.`);
+    if (S.basic.areaFromKapt) push('warn', `총 공급면적을 K-apt 관리비부과면적(${Number(KI.kaptMarea).toLocaleString('ko-KR')}㎡)으로 대신 넣었습니다. 장충금은 주택공급면적 기준이므로(영 제31조제3항) 관리규약·계획서의 총공급면적으로 바꿔 주세요.`);
+  }
   push('ok', '조정안은 관리주체가 작성하고 입주자대표회의가 의결합니다. 기술적 업무 일부는 외부 전문업체에 맡길 수 있습니다. (규칙 제7조제2항, 법제처 22-0710) 검토사항은 기록·보관해야 합니다. (법 제29조제2항 후단)');
   const base = adjBaseYear();
   const overdue = live.filter(i => i.next && base && i.next < base);
@@ -1278,7 +1287,7 @@ function buildFinal() {
   const catTot = {}; for (const it of live) catTot[it.cat] = (catTot[it.cat] || 0) + occ(it).length * (it.amount || 0);
   // 1 총론
   const a1 = [['총론'], ['구분', '내용'],
-    ['조정 구분', S.adj.type], ['단지명', name], ['사용검사일', B.useDate || ''], ['총 계획기간', B.period ? `${B.period}년 (${B.useYear} ~ ${end})` : ''], ['총 공급면적(㎡)', D.area || ''], ['세대수', B.totalHH || ''],
+    ['조정 구분', S.adj.type], ['단지명', name], ...(S.kaptInfo ? [['K-apt 단지코드 · 관리방식', `${S.kaptInfo.kaptCode || ''} · ${S.kaptInfo.codeMgrNm || ''}`], ['동수 · 난방방식', `${S.kaptInfo.kaptDongCnt || ''}개동 · ${S.kaptInfo.codeHeatNm || ''}`]] : []), ['사용검사일', B.useDate || ''], ['총 계획기간', B.period ? `${B.period}년 (${B.useYear} ~ ${end})` : ''], ['총 공급면적(㎡)', D.area || ''], ['세대수', B.totalHH || ''],
     ['조정 기준연월', S.adj.ym || ''], ['장기수선공사비 총액(원)', D.total ?? '(집행 누계 입력 필요)'], ['장기수선충당금 집행 누계(원)', D.exec ?? ''], ['장기수선충당금 적립 잔액(원)', V.bal ?? ''], ['적립필요금액(원, 잔여 예정공사)', D.remain ?? ''],
     [], ['수선항목 분류별 장기수선공사비(적립필요금액, 원)', '']];
   const subRows = [1, 14];
@@ -1454,6 +1463,7 @@ $('aptResults').addEventListener('click', e => {
   $('aptPicked').innerHTML = `✅ <b>${esc(row.dataset.n)}</b> (${esc(row.dataset.a)}) 선택·저장됨`;
   $('aptFindBox').classList.add('hidden');
   renderAptAuto();
+  if (readCfg().key) fetchKaptInfo(true);
 });
 $('cfgKapt').addEventListener('change', () => { $('aptPicked').textContent = ''; });
 { const c0 = JSON.parse(localStorage.getItem('raeon_ltrp_cfg') || '{}'); if (c0.kaptName && c0.kapt) $('aptPicked').innerHTML = `✅ <b>${esc(c0.kaptName)}</b> (${esc(c0.kaptAddr || '')})`; }
@@ -1485,6 +1495,7 @@ function pickApt(code, name, addrTxt) {
   const c = readCfg(); c.kapt = code; c.kaptName = name; c.kaptAddr = addrTxt; localStorage.setItem(CFG_KEY, JSON.stringify(c));
   $('aptPicked').innerHTML = `✅ <b>${esc(name)}</b> (${esc(addrTxt)}) 선택·저장됨`;
   renderAptAuto();
+  if (readCfg().key) fetchKaptInfo(true);
 }
 async function renderAptAuto() {
   const box = $('aptAuto'), B = S.basic; if (!box) return;
@@ -1507,6 +1518,40 @@ window.LTRP_autoApt = renderAptAuto;
 function setZoom(z) { document.body.style.zoom = z; localStorage.setItem('raeon_ltrp_zoom', z); document.querySelectorAll('#fsCtl button').forEach(b => b.classList.toggle('pri', b.dataset.z === String(z))); }
 document.querySelectorAll('#fsCtl button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setZoom(b.dataset.z); }));
 setZoom(localStorage.getItem('raeon_ltrp_zoom') || '1');
+
+/* ===================== K-apt 단지 기본정보 ===================== */
+async function fetchKaptInfo(silent) {
+  const c = readCfg();
+  if (!c.key || !c.kapt) { if (!silent) $('kaptInfoMsg').innerHTML = '<br><span class="badge b-warn">설정 필요</span> 연결 설정에 공공데이터포털 인증키를 넣고 [단지 찾기]로 우리 단지를 골라 주세요.'; return; }
+  $('kaptInfoMsg').innerHTML = '<br>⏳ K-apt에서 불러오는 중…';
+  const get = async op => { for (let t = 0; t < 3; t++) { try { const x = await (await fetch(`https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/${op}?serviceKey=${encodeURIComponent(c.key)}&kaptCode=${encodeURIComponent(c.kapt)}`)).text(); if (x.trim().startsWith('{')) return JSON.parse(x)?.response?.body?.item || null; } catch (e) { } await new Promise(r => setTimeout(r, 1200)); } return null; };
+  const bass = await get('getAphusBassInfoV5'), dtl = await get('getAphusDtlInfoV5');
+  if (!bass) { $('kaptInfoMsg').innerHTML = '<br><span class="badge b-err">실패</span> K-apt 응답이 없습니다. 잠시 뒤 다시 눌러 주세요(공공데이터포털 일시 오류가 잦습니다).'; return; }
+  S.kaptInfo = { ...bass, ...(dtl || {}), at: new Date().toISOString().slice(0, 10) };
+  applyKaptInfo();
+}
+function applyKaptInfo() {
+  const K = S.kaptInfo, B = S.basic; if (!K) return;
+  const ud = String(K.kaptUsedate || ''); const useDate = ud.length === 8 ? `${ud.slice(0, 4)}-${ud.slice(4, 6)}-${ud.slice(6, 8)}` : '';
+  const diff = [], hadPlan = !!(B.useDate || B.totalHH);
+  if (B.useDate && useDate && B.useDate !== useDate) diff.push(`사용검사일: 계획서 ${B.useDate} / K-apt ${useDate}`);
+  if (B.totalHH && K.kaptdaCnt && Number(B.totalHH) !== Number(K.kaptdaCnt)) diff.push(`세대수: 계획서 ${fmt(B.totalHH)} / K-apt ${fmt(K.kaptdaCnt)}`);
+  if (B.totalArea && K.kaptMarea && !B.areaFromKapt && Math.abs(Number(B.totalArea) - Number(K.kaptMarea)) > 1) diff.push(`면적: 계획서 총공급면적 ${fmt(B.totalArea)}㎡ / K-apt 관리비부과면적 ${Number(K.kaptMarea).toLocaleString('ko-KR')}㎡ (장충금 산정은 관리규약·계획서의 공급면적 기준)`);
+  const filled = [];
+  const fill = (k, v, label) => { if ((B[k] == null || B[k] === '' || B[k] === '○○아파트') && v != null && v !== '') { B[k] = v; filled.push(label); } };
+  fill('name', K.kaptName, '단지명'); fill('addr', K.doroJuso || K.kaptAddr, '위치'); fill('useDate', useDate, '사용검사일');
+  if (!B.useYear && useDate) { B.useYear = +useDate.slice(0, 4); filled.push('사용검사연도'); }
+  fill('totalHH', Number(K.kaptdaCnt) || null, '세대수');
+  if (!B.totalArea && K.kaptMarea) { B.totalArea = Number(K.kaptMarea); B.areaFromKapt = true; filled.push('총 공급면적(관리비부과면적으로 대신)'); }
+  const ev = (Number(K.groundElChargerCnt) || 0) + (Number(K.undergroundElChargerCnt) || 0);
+  const rows = [['단지명', K.kaptName], ['도로명주소', K.doroJuso], ['사용승인일', useDate], ['세대수 · 동수', `${fmt(K.kaptdaCnt)}세대 · ${K.kaptDongCnt}개동`], ['최고층 · 지하층', `${K.kaptTopFloor}층 · 지하 ${K.kaptBaseFloor}층`], ['연면적', K.kaptTarea ? Number(K.kaptTarea).toLocaleString('ko-KR') + '㎡' : ''], ['관리비부과면적', K.kaptMarea ? Number(K.kaptMarea).toLocaleString('ko-KR') + '㎡' : ''], ['관리방식 · 난방방식', `${K.codeMgrNm || ''} · ${K.codeHeatNm || ''}`], ['복도유형 · 분양형태', `${K.codeHallNm || ''} · ${K.codeSaleNm || ''}`], ['승강기', K.kaptdEcnt != null ? `${K.kaptdEcnt}대` : ''], ['CCTV', K.kaptdCccnt ? `${K.kaptdCccnt}대` : ''], ['전기차 충전기', ev ? `지상 ${K.groundElChargerCnt || 0}대 · 지하 ${K.undergroundElChargerCnt || 0}대` : '없음'], ['주차', (K.kaptdPcnt || K.kaptdPcntu) ? `지상 ${K.kaptdPcnt || 0}대 · 지하 ${K.kaptdPcntu || 0}대` : ''], ['수전용량 · 급수방식', `${K.kaptdEcapa ? K.kaptdEcapa + 'kVA' : ''} · ${K.codeWsupply || ''}`]];
+  $('kaptInfoBox').innerHTML = `<table style="max-width:900px"><tr><th colspan="4">K-apt 등록 정보 (${K.at} 조회)</th></tr>${rows.reduce((h, r, i) => h + (i % 2 === 0 ? '<tr>' : '') + `<td style="background:#f2f5f9;width:160px"><b>${esc(r[0])}</b></td><td style="color:#1d4e89">${esc(r[1] ?? '')}</td>` + (i % 2 === 1 ? '</tr>' : ''), '')}</table>` +
+    (filled.length ? `<p><span class="badge b-ok">채움</span> 빈 칸을 K-apt 값으로 채웠습니다: ${esc(filled.join(', '))}</p>` : '') +
+    (diff.length ? `<p><span class="badge b-warn">다름</span> ${diff.map(esc).join('<br>')}</p>` : (hadPlan ? '<p><span class="badge b-ok">일치</span> 계획서의 사용검사일·세대수와 K-apt 등록값이 같습니다.</p>' : ''));
+  $('kaptInfoMsg').innerHTML = '';
+  render();
+}
+$('btnKaptInfo').addEventListener('click', () => fetchKaptInfo(false));
 
 window.LTRP_ready = true;
 </script>
