@@ -113,7 +113,7 @@
 </head>
 <body>
 <header class="top">
-  <div class="ttl"><h1>장기수선계획 조정 도우미 래온 <span style="font-size:13px;font-weight:400;opacity:.75">v1.5</span></h1>
+  <div class="ttl"><h1>장기수선계획 조정 도우미 래온 <span style="font-size:13px;font-weight:400;opacity:.75">v1.6</span></h1>
   <p>정기조정·수시조정 조정안을 4단계로 만듭니다 · 모든 파일은 이 브라우저 안에서만 처리됩니다 · 계산 결과는 참고용이며 최종 확인 책임은 관리주체에 있습니다</p></div>
   <div id="fsCtl">글자 <button data-z="0.9">작게</button><button data-z="1">보통</button><button data-z="1.15">크게</button><button data-z="1.3">아주 크게</button></div>
 </header>
@@ -271,6 +271,7 @@
 <section class="card">
   <h2><span class="sn">1</span>절차 요건</h2>
   <label class="oneline"><input type="checkbox" id="v3Tenant" style="width:20px;height:20px"> <b>입대의 구성원 중 사용자(세입자)인 동별대표자가 과반수입니다</b> <span class="muted">— 해당할 때만 체크 (영 제14조제3항)</span></label>
+  <label class="oneline"><input type="checkbox" id="v3EvBiz" style="width:20px;height:20px"> <b>전기차 충전기는 충전사업자 소유입니다</b> <span class="muted">— 단지가 직접 설치·운영하지 않으면 체크 (장기수선계획 대상 아님)</span></label>
   <div class="oneline">입주자(소유자) 수 <input type="text" id="v3Owners" class="money" inputmode="numeric" style="width:120px" placeholder="비우면 세대수"> <span class="muted">수시조정 서면동의 인원 계산용 · 비우면 세대수로 계산합니다</span></div>
   <ul class="checks" id="v3Proc"></ul>
 </section>
@@ -957,7 +958,10 @@ function v3Data() {
   const KI = S.kaptInfo;
   if (KI) {
     const ev = (Number(KI.groundElChargerCnt) || 0) + (Number(KI.undergroundElChargerCnt) || 0);
-    if (ev && !live.some(i => /전기자동차|전기차|충전기/.test(i.name))) push('warn', `K-apt에 전기차 충전기 지상 ${KI.groundElChargerCnt || 0}대·지하 ${KI.undergroundElChargerCnt || 0}대가 등록되어 있으나 계획서에 항목이 없습니다. 공동주택이 직접 설치·운영하는 충전기라면 별표1 "전기자동차의 고정형 충전기"(부분수선 5년 10%, 전면교체 10년 100%) 반영을 검토하세요.`);
+    if (ev && !live.some(i => /전기자동차|전기차|충전기/.test(i.name))) {
+      if (V.evBiz) push('ok', `K-apt 등록 전기차 충전기 ${ev}대(지상 ${KI.groundElChargerCnt || 0}·지하 ${KI.undergroundElChargerCnt || 0})는 충전사업자 소유로 확인 — 장기수선계획 대상 아님(별표1 비고: 공동주택이 직접 설치·운영하는 경우만 해당).`);
+      else push('warn', `K-apt에 전기차 충전기 지상 ${KI.groundElChargerCnt || 0}대·지하 ${KI.undergroundElChargerCnt || 0}대가 등록되어 있으나 계획서에 항목이 없습니다. 공동주택이 직접 설치·운영하는 충전기라면 별표1 "전기자동차의 고정형 충전기"(부분수선 5년 10%, 전면교체 10년 100%) 반영을 검토하세요. 충전사업자 소유라면 위 "충전사업자 소유"에 체크하세요.`);
+    }
     if (S.basic.areaFromKapt) push('warn', `총 공급면적을 K-apt 관리비부과면적(${Number(KI.kaptMarea).toLocaleString('ko-KR')}㎡)으로 대신 넣었습니다. 장충금은 주택공급면적 기준이므로(영 제31조제3항) 관리규약·계획서의 총공급면적으로 바꿔 주세요.`);
   }
   push('ok', '조정안은 관리주체가 작성하고 입주자대표회의가 의결합니다. 기술적 업무 일부는 외부 전문업체에 맡길 수 있습니다. (규칙 제7조제2항, 법제처 22-0710) 검토사항은 기록·보관해야 합니다. (법 제29조제2항 후단)');
@@ -999,7 +1003,7 @@ function v3Data() {
 }
 function renderV3() {
   const B = S.basic, V = S.v3;
-  $('v3Tenant').checked = !!V.tenant; $('v3Owners').value = fmtN(V.owners); $('v3Acc').value = fmtN(V.acc); $('v3Bal').value = fmtN(V.bal); $('v3Exec').value = fmtN(V.exec);
+  $('v3Tenant').checked = !!V.tenant; $('v3EvBiz').checked = !!V.evBiz; $('v3Owners').value = fmtN(V.owners); $('v3Acc').value = fmtN(V.acc); $('v3Bal').value = fmtN(V.bal); $('v3Exec').value = fmtN(V.exec);
   const D = v3Data();
   $('v3Proc').innerHTML = D.P.map(p => `<li><span class="badge b-${p.lv}">${LV_TXT[p.lv]}</span> ${esc(p.t)}</li>`).join('');
   $('v3ByulNote').innerHTML = `기준: 「공동주택관리법 시행규칙」 별표1 &lt;개정 ${BYUL1_DATE}&gt; (79개 기준행). 수선주기·수선율은 별표1을 원칙으로 하되 단지 사정에 따라 조정할 수 있으므로 <b>차이는 경고만</b> 표시합니다. 차이를 유지한다면 ② 화면 "조정 사유"에 이유를 적어 두세요 (④ 엑셀의 수립기준 시트 "변경 사유"로 들어갑니다).`;
@@ -1020,7 +1024,7 @@ function renderV3() {
     if (cur && cur.perM2 != null) {
       fh += `<p>적용 구간 ${cur.from} ~ ${cur.to} (${cur.months}개월, 요율 ${cur.pct}%) → <b>㎡당 월 ${cur.perM2.toFixed(2)}원</b> = 총액 × ${cur.pct}% ÷ (총공급면적 ${fmt(D.area)}㎡ × ${cur.months}개월)</p>`;
       if ((B.types || []).length) fh += `<table style="max-width:520px"><tr><th>타입</th><th class="num">세대당 공급면적(㎡)</th><th class="num">월 장충금(원/세대)</th></tr>${B.types.map(t => `<tr><td>${esc(t.type)}</td><td class="num">${t.area}</td><td class="num"><b>${fmt(cur.perM2 * t.area)}</b></td></tr>`).join('')}</table><p class="muted" style="font-size:14px">근거: 영 제31조제3항 산식에 관리규약 연차별 적립요율 적용 (국토부 2025 가이드라인 산정방법 ②). 원 단위 처리는 관리규약·부과 관행에 따릅니다.</p>`;
-      if (V.kaptRate != null) fh += `<p>${Number(V.kaptRate) === Number(cur.pct) ? '<span class="badge b-ok">일치</span>' : '<span class="badge b-warn">불일치</span>'} K-apt 공개 적립요율 ${V.kaptRate}% / 관리규약 현재 구간 요율 ${cur.pct}%</p>`;
+      if (V.kaptRate != null) { const km = V.kaptYM || cur.from; const kr = (V.rates || []).find(r => r.from && r.to && r.from <= km && km <= r.to) || cur; fh += `<p>${Number(V.kaptRate) === Number(kr.pct) ? '<span class="badge b-ok">일치</span>' : '<span class="badge b-warn">불일치</span>'} K-apt 공개 적립요율 ${V.kaptRate}%${V.kaptYM ? ` (${V.kaptYM})` : ''} / 관리규약 같은 시기 구간(${kr.from} ~ ${kr.to}) 요율 ${kr.pct}%</p>`; }
     } else fh += '<p class="muted">조정 기준연월이 들어가는 적립요율 구간이 없습니다.</p>';
   } else fh += '<p class="muted">장충금 집행 누계(또는 기적립 누계·잔액), 적립요율, 사용검사연도·계획기간·공급면적이 있어야 계산합니다.</p>';
   $('v3Fund').innerHTML = fh;
@@ -1029,6 +1033,7 @@ function renderV3() {
 }
 $('v3Exec').addEventListener('change', e => { S.v3.exec = e.target.value === '' ? null : num(e.target.value); renderV3(); });
 $('v3Tenant').addEventListener('change', e => { S.v3.tenant = e.target.checked; renderV3(); });
+$('v3EvBiz').addEventListener('change', e => { S.v3.evBiz = e.target.checked; renderV3(); });
 $('v3Owners').addEventListener('change', e => { S.v3.owners = e.target.value ? num(e.target.value) : null; renderV3(); });
 $('v3Acc').addEventListener('change', e => { S.v3.acc = e.target.value === '' ? null : num(e.target.value); renderV3(); });
 $('v3Bal').addEventListener('change', e => { S.v3.bal = e.target.value === '' ? null : num(e.target.value); renderV3(); });
@@ -1038,18 +1043,18 @@ $('v3Rates').addEventListener('click', e => { const k = e.target.dataset.rdel; i
 $('btnV3Bal').addEventListener('click', async () => {
   const c = readCfg(); if (!c.key || !c.kapt) { $('v3BalMsg').textContent = '연결 설정에 인증키·단지코드가 필요합니다.'; return; }
   $('v3BalMsg').textContent = '조회 중…';
-  const tryMonths = [1, 2, 3].map(k => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - k); return d.toISOString().slice(0, 7).replace('-', ''); });
+  const tryMonths = [1, 2, 3, 4].map(k => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - k); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}`; });
   for (const ym of tryMonths) {
     try {
-      const get = async op => JSON.parse(await (await fetch(`https://apis.data.go.kr/1613000/AptRepairsCostServiceV3/${op}?serviceKey=${encodeURIComponent(c.key)}&kaptCode=${encodeURIComponent(c.kapt)}&searchDate=${ym}`)).text())?.response?.body?.item;
+      const get = async op => { for (let t = 0; t < 3; t++) { try { const x = await (await fetch(`https://apis.data.go.kr/1613000/AptRepairsCostServiceV3/${op}?serviceKey=${encodeURIComponent(c.key)}&kaptCode=${encodeURIComponent(c.kapt)}&searchDate=${ym}`)).text(); if (x.trim().startsWith('{')) return JSON.parse(x)?.response?.body?.item; } catch (e) { } await new Promise(r => setTimeout(r, 1200)); } return null; };
       const bal = await get('getHsmpReserveBalanceInfoV3'); if (!bal || !bal.sTot) continue;
       const rate = await get('getHsmpAccumulationTariffInfoV3');
-      S.v3.bal = Number(bal.sTot); S.v3.kaptRate = rate ? Number(rate.sPer) : null;
+      S.v3.bal = Number(bal.sTot); S.v3.kaptRate = rate ? Number(rate.sPer) : null; S.v3.kaptYM = `${ym.slice(0, 4)}-${ym.slice(4)}`;
       $('v3BalMsg').textContent = `K-apt ${ym.slice(0, 4)}-${ym.slice(4)} 기준 잔액 ${fmt(S.v3.bal)}원, 적립요율 ${S.v3.kaptRate ?? '-'}% (기적립 누계액은 K-apt에 없어 직접 입력)`;
       renderV3(); return;
     } catch (e) { }
   }
-  $('v3BalMsg').textContent = '최근 3개월 자료를 찾지 못했습니다.';
+  $('v3BalMsg').textContent = '최근 4개월 자료를 찾지 못했습니다. 잠시 뒤 다시 눌러 주세요(공공데이터포털 일시 오류가 잦습니다).';
 });
 
 
@@ -1371,7 +1376,7 @@ function buildFinal() {
   a10.push(['별표1 대조', '안내', `별표1에 없는 항목 ${D.nNone}건`]);
   D.miss.forEach(b => a10.push(['계획서에 없는 별표1 공종', '확인', `${CAT_LABEL[b.cat]} / ${b.gubun ? b.gubun + ' / ' : ''}${b.kind} (${b.method}, ${b.cycle}년, ${b.rate}%) ${b.note || ''} — 단지에 해당 시설이 있으면 추가 검토`]));
   a10.push(['장충금', Math.abs(D.sumPct - 100) < 0.01 ? '적합' : '주의', `관리규약 적립요율 합계 ${D.sumPct.toFixed(2)}%`]);
-  if (V.kaptRate != null) { const cur = D.fund.find(x => x.current); if (cur) a10.push(['장충금', Number(V.kaptRate) === Number(cur.pct) ? '적합' : '주의', `K-apt 공개 적립요율 ${V.kaptRate}% / 관리규약 현재 구간 ${cur.pct}%`]); }
+  if (V.kaptRate != null) { const cur = D.fund.find(x => x.current); const km = V.kaptYM || cur?.from; const kr = (V.rates || []).find(r => r.from && r.to && r.from <= km && km <= r.to) || cur; if (kr) a10.push(['장충금', Number(V.kaptRate) === Number(kr.pct) ? '적합' : '주의', `K-apt 공개 적립요율 ${V.kaptRate}%${V.kaptYM ? ` (${V.kaptYM})` : ''} / 관리규약 같은 시기 구간 ${kr.pct}%`]); }
   a10.push(['기준 법령', '안내', `공동주택관리법·시행령 2026.7.1., 시행규칙 2026.7.30. 시행본 / 법제처 해석 17-0660, 24-0602, 22-0710, 23-0540 / 국토부 2025 장기수선계획 실무 가이드라인`]);
   if ((S.khOther || []).length) S.khOther.forEach(o => a10.push(['K-apt 이력(항목 미특정)', '확인', `${CAT_LABEL[o.r.cat]} / ${o.r.gubun} / ${o.r.kind} / ${o.r.method} / ${o.r.date} / ${o.r.fund} — ${o.why}`]));
   XLSX.utils.book_append_sheet(wb, mkSheet(a10, { title: 1, head: [1], widths: [24, 10, 120] }), '10.법령검증');
