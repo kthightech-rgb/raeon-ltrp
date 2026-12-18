@@ -110,6 +110,17 @@
   textarea { border:1px solid #c5ced8; border-radius:8px; padding:8px 10px; }
   .chip { display:inline-block; margin:3px 4px 3px 0; font-size:14px; padding:6px 12px; }
 </style>
+<!-- 래온 이용 통계: GoatCounter (쿠키 없음, 입력한 업무 데이터는 수집하지 않음) -->
+<script>
+window.goatcounter={path:function(){return location.pathname}};
+(function(){
+ function ev(p,t){var go=function(){try{window.goatcounter.count({path:p,title:t,event:true})}catch(e){}};
+  if(window.goatcounter&&window.goatcounter.count)go();else addEventListener('load',function(){setTimeout(go,1000)})}
+ addEventListener('appinstalled',function(){ev('install:'+location.pathname,'PC 설치')});
+ if(matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches)ev('launch:'+location.pathname,'설치앱으로 실행');
+})();
+</script>
+<script data-goatcounter="https://raeon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="top">
