@@ -1746,12 +1746,30 @@ document.querySelectorAll('#fsCtl button').forEach(b => b.addEventListener('clic
 setZoom(localStorage.getItem('raeon_ltrp_zoom') || '1');
 
 /* ===================== K-apt 단지 기본정보 ===================== */
+/* K-apt 「국토교통부_공동주택 기본 정보제공 서비스」: 공공데이터포털은 2026.12 현재 V6만 신청 가능.
+   V6를 먼저 부르고, 인증키가 예전 V5에만 승인된 경우(코드 30·31·20)에는 V5로 다시 부른다. */
+var KAPT_VER = null;
+async function kaptRaw(kind, c) { // kind: 'Bass'(기본) | 'Dtl'(상세) → {status, text}
+  var vers = KAPT_VER === 'V5' ? ['V5', 'V6'] : ['V6', 'V5'], first = null;
+  for (var i = 0; i < vers.length; i++) {
+    var v = vers[i];
+    var r = await fetch('https://apis.data.go.kr/1613000/AptBasisInfoService' + v + '/getAphus' + kind + 'Info' + v + '?serviceKey=' + encodeURIComponent(c.key) + '&kaptCode=' + encodeURIComponent(c.kapt) + '&_type=json');
+    var res = { status: r.status, text: await r.text() };
+    var m = /"returnReasonCode"\s*:\s*"(\d+)"|<returnReasonCode>(\d+)</.exec(res.text), code = m ? (m[1] || m[2]) : '';
+    if (!code) { KAPT_VER = v; return res; }
+    if (!first) first = res;
+    if (['30', '31', '20'].indexOf(code) < 0) return res;
+  }
+  return first;
+}
+function kaptItem(j) { return (j && ((j.response && j.response.body && j.response.body.item) || (j.body && j.body.item))) || null; }
+
 async function fetchKaptInfo(silent) {
   const c = readCfg();
   if (!c.key || !c.kapt) { if (!silent) $('kaptInfoMsg').innerHTML = '<br><span class="badge b-warn">설정 필요</span> 연결 설정에 공공데이터포털 인증키를 넣고 [단지 찾기]로 우리 단지를 골라 주세요.'; return; }
   $('kaptInfoMsg').innerHTML = '<br>⏳ K-apt에서 불러오는 중…';
-  const get = async op => { for (let t = 0; t < 3; t++) { try { const x = await (await fetch(`https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/${op}?serviceKey=${encodeURIComponent(c.key)}&kaptCode=${encodeURIComponent(c.kapt)}`)).text(); if (x.trim().startsWith('{')) return JSON.parse(x)?.response?.body?.item || null; } catch (e) { } await new Promise(r => setTimeout(r, 1200)); } return null; };
-  const bass = await get('getAphusBassInfoV5'), dtl = await get('getAphusDtlInfoV5');
+  const get = async op => { for (let t = 0; t < 3; t++) { try { const x = (await kaptRaw(op, c)).text; if (x.trim().startsWith('{')) return kaptItem(JSON.parse(x)); } catch (e) { } await new Promise(r => setTimeout(r, 1200)); } return null; };
+  const bass = await get('Bass'), dtl = await get('Dtl');
   if (!bass) { $('kaptInfoMsg').innerHTML = '<br><span class="badge b-err">실패</span> K-apt 응답이 없습니다. 잠시 뒤 다시 눌러 주세요(공공데이터포털 일시 오류가 잦습니다).'; return; }
   S.kaptInfo = { ...bass, ...(dtl || {}), at: new Date().toISOString().slice(0, 10) };
   applyKaptInfo();
